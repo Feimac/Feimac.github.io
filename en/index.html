@@ -21,15 +21,16 @@
             async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
+    <a href="#conteudo" class="skip-link">Skip to content</a>
 
     <div id="particles-js"></div>
 
     <header>
         <nav role="navigation" aria-label="Main menu">
-            <button class="menu-toggle" aria-label="Open menu">
-                <i class="fa fa-bars"></i>
+            <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                <i class="fa fa-bars" aria-hidden="true"></i>
             </button>
-            <ul>
+            <ul id="menu">
                 <li><a href="#sobre">About Me</a></li>
                 <li><a href="#formacao">Education</a></li>
                 <li><a href="#artigos-pessoais">Personal Articles</a></li>
@@ -45,7 +46,10 @@
 
     <main id="conteudo" role="main">
         <section class="intro-animada">
-            <h1 id="titulo-animado"></h1>
+            <h1 id="titulo-animado">
+                <span class="so-leitor">Hi, my name is Felipe</span>
+                <span class="digitado" aria-hidden="true"></span>
+            </h1>
         </section>
 
         <section id="sobre" aria-labelledby="titulo-sobre">
@@ -232,7 +236,7 @@
             <div class="carrosel-container">
                 <div class="carrosel-wrapper">
                     <button class="btn-scroll btn-left" aria-label="Scroll left">
-                        <i class="fa-solid fa-chevron-left"></i>
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
                     </button>
 
                     <div class="carrosel-track">
@@ -240,7 +244,7 @@
                             <div class="card-conteudo">
                                 <h3>BPM and Technology: Challenges and Prospects in Modeling HR Support Processes</h3>
                                 <p>This article presents the mapping, redesign and BPMS implementation of the support processes of Intertechne's HR employee service desk (SACRH), carried out between July and October 2026. The project followed the BPM (Business Process Management) lifecycle.</p>
-                                <span class="ler-mais">Read article <i class="fa-solid fa-arrow-right"></i></span>
+                                <span class="ler-mais">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
                         </a>
 
@@ -248,7 +252,7 @@
                             <div class="card-conteudo">
                                 <h3>Development of an Autonomous Robot: Mobile Robotics Final Report</h3>
                                 <p>This report documents the design and development of an autonomous robot. It covers the system architecture, the technical challenges faced and the methods applied to navigation and operation, and presents the results and conclusions of the study.</p>
-                                <span class="ler-mais">Read article <i class="fa-solid fa-arrow-right"></i></span>
+                                <span class="ler-mais">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
                         </a>
 
@@ -256,13 +260,13 @@
                             <div class="card-conteudo">
                                 <h3>Computing, Computer Recycling and Cooperativism: A Research Proposal Grounded in Social Technology</h3>
                                 <p>Grounded in Social Technology and the Solidarity Economy, this project proposes a participatory mapping of how computer components are received, sorted, classified, stored and sent on to their final destination at a cooperative in Curitiba, Brazil. It adopts action research as its methodological approach, combining direct observation, semi-structured interviews, document analysis and validation workshops.</p>
-                                <span class="ler-mais">Read article <i class="fa-solid fa-arrow-right"></i></span>
+                                <span class="ler-mais">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
                         </a>
                     </div>
 
                     <button class="btn-scroll btn-right" aria-label="Scroll right">
-                        <i class="fa-solid fa-chevron-right"></i>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -275,40 +279,40 @@
             <div class="carrosel-container">
                 <div class="carrosel-wrapper">
                     <button class="btn-scroll btn-left" aria-label="Scroll left">
-                        <i class="fa-solid fa-chevron-left"></i>
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
                     </button>
 
                     <div class="carrosel-track">
                         <a href="https://doi.org/10.1109/INDUSCON66435.2025.11241241" target="_blank" class="carrosel-card">
                             <div class="card-conteudo">
-                                <span style="font-size: 0.8em; color: #777; text-transform: uppercase; letter-spacing: 1px;">Academic Paper</span>
+                                <span style="font-size: 0.8em; color: #666; text-transform: uppercase; letter-spacing: 1px;">Academic Paper</span>
                                 <h3>Machine Learning for Forecasting Public Transport Delays: A Case Study for Smart Cities Applications</h3>
                                 <p>This study explores the application of Machine Learning techniques to predict delays in a public bus system, using the city of Curitiba, Brazil, as a case study. Leveraging historical data on vehicle operations, the research frames the problem as a binary classification task, determining whether a bus is “DELAYED” or “ON TIME” at a specific moment.</p>
-                                <span class="ler-mais">View paper <i class="fa-solid fa-arrow-right"></i></span>
+                                <span class="ler-mais">View paper <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
                         </a>
 
                         <a href="https://www.even3.com.br/anais/seisicite2024/968618-identificacao-de-padroes-de-atrasos-no-transporte-publico-de-curitiba" target="_blank" class="carrosel-card">
                             <div class="card-conteudo">
-                                <span style="font-size: 0.8em; color: #777; text-transform: uppercase; letter-spacing: 1px;">Undergraduate Research</span>
+                                <span style="font-size: 0.8em; color: #666; text-transform: uppercase; letter-spacing: 1px;">Undergraduate Research</span>
                                 <h3>Identifying Delay Patterns in Curitiba's Public Transport</h3>
                                 <p>Published in Portuguese as “<span lang="pt-BR">Identificação de Padrões de Atrasos no Transporte Público de Curitiba</span>”. This study identifies delay patterns in Curitiba's public transport, focusing on the lines of the Bus Rapid Transit (BRT) system. We used data analysis to model and identify critical points on five main lines, with data extracted from the APIs of Urbanização de Curitiba S.A. (URBS), the company that manages the city's public transport.</p>
-                                <span class="ler-mais">View paper <i class="fa-solid fa-arrow-right"></i></span>
+                                <span class="ler-mais">View paper <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
                         </a>
 
                         <a href="https://aisel.aisnet.org/isla2025/22/" target="_blank" class="carrosel-card">
                             <div class="card-conteudo">
-                                <span style="font-size: 0.8em; color: #777; text-transform: uppercase; letter-spacing: 1px;">Academic Paper</span>
+                                <span style="font-size: 0.8em; color: #666; text-transform: uppercase; letter-spacing: 1px;">Academic Paper</span>
                                 <h3>Elevation Variation Along Public Transport Routes</h3>
                                 <p>Published as “<span lang="pt-BR">Variação Altimétrica nas Rotas do Transporte Coletivo</span>”. Efficient vehicle maintenance is vital for mobility, logistics, and construction companies. Although timely maintenance decisions have traditionally relied on data analysis and forecasting, manufacturer services are often costly or require additional infrastructure. We propose a new method to overcome these limitations by leveraging existing route‑planning features to develop a vehicle wear index from GIS data. In this context, this work‑in‑progress addresses the challenge of accurately quantifying elevation variation along Curitiba’s public transport routes.</p>
-                                <span class="ler-mais">View publication <i class="fa-solid fa-arrow-right"></i></span>
+                                <span class="ler-mais">View publication <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
                         </a>
                     </div>
 
                     <button class="btn-scroll btn-right" aria-label="Scroll right">
-                        <i class="fa-solid fa-chevron-right"></i>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -336,32 +340,32 @@
             <div class="carrosel-container">
                 <div class="carrosel-wrapper">
                     <button class="btn-scroll btn-left" aria-label="Scroll left">
-                        <i class="fa-solid fa-chevron-left"></i>
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
                     </button>
 
                     <div class="carrosel-track">
                         <a href="https://www.youtube.com/@FelipeSnitynskiCamillo" target="_blank" rel="noopener noreferrer" class="carrosel-card">
                             <div class="card-conteudo">
-                                <span style="font-size: 2em; color: #ff0000; margin-bottom: 10px;"><i class="fa-brands fa-youtube"></i></span>
+                                <span style="font-size: 2em; color: #ff0000; margin-bottom: 10px;"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
                                 <h3>Business Process Modeling Playlist</h3>
                                 <p>Video playlist on BPM, in Portuguese (early stage).</p>
-                                <span class="ler-mais">Watch video <i class="fa-solid fa-play"></i></span>
+                                <span class="ler-mais">Watch video <i class="fa-solid fa-play" aria-hidden="true"></i></span>
                             </div>
                         </a>
 
                         <a href="https://www.youtube.com/@FelipeSnitynskiCamillo" target="_blank" rel="noopener noreferrer" class="carrosel-card">
                             <div class="card-conteudo">
-                                <span style="font-size: 2em; color: #ff0000; margin-bottom: 10px;"><i class="fa-brands fa-youtube"></i></span>
+                                <span style="font-size: 2em; color: #ff0000; margin-bottom: 10px;"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
                                 <h3>Intelligent Systems Video Playlist</h3>
                                 <p>Video playlist on Intelligent Systems, in Portuguese (early stage).</p>
-                                <span class="ler-mais">Watch video <i class="fa-solid fa-play"></i></span>
+                                <span class="ler-mais">Watch video <i class="fa-solid fa-play" aria-hidden="true"></i></span>
                             </div>
                         </a>
 
                     </div>
 
                     <button class="btn-scroll btn-right" aria-label="Scroll right">
-                        <i class="fa-solid fa-chevron-right"></i>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -373,6 +377,7 @@
                 <h3 id="p-tcc">Which streets in Curitiba wear vehicles out the most? (undergraduate thesis)</h3>
                 <p>I adapted an index that measures the wear each street can cause to vehicles, combining terrain with the number of traffic lights, speed bumps and crosswalks. It can help those who manage fleets, such as bus fleets, plan maintenance around where each vehicle drives, in addition to its mileage. Because it uses open data, the method can be taken to other cities with a few adjustments. Built with Python, GeoPandas and PostGIS, under the supervision of Professor Nádia P. Kozievitch.</p>
                 <img src="../img/tcc-mapa-desgaste.png" alt="Map of Curitiba with streets colored by the wear index, from green (low) to red (high), with the highest values concentrated in the central area" class="img-projeto" loading="lazy">
+                <p>The streets that wear vehicles out the most, shown in red on the map, are concentrated in the city's central area.</p>
                 <p>Data: © OpenStreetMap contributors and IPPUC. Basemap: © CARTO.</p>
                 <a href="https://github.com/Feimac/TCC-Final" target="_blank" rel="noopener">View on GitHub</a>
             </article>
@@ -399,7 +404,7 @@
             <article class="projeto" aria-labelledby="p2">
                 <h3 id="p2">Case study: Information extraction using NLP techniques</h3>
                 <p>While building the RAG system for the graduate programs, I ran into a major difficulty that prompted me to start an undergraduate research project in <abbr title="Natural Language Processing">NLP</abbr>. The problem was: how do you extract information from hundreds of files in different formats? The research set out to find ways to extract information about public tenders and structure it in a database for future analysis. As a result, it was possible to extract and structure the information in a graph database, following the Object-Information-Person model.</p>
-                <img src="../img/processamento_linguagem.jpg" alt="Example of document analysis using NLP" class="img-projeto">
+                <img src="../img/processamento_linguagem.jpg" alt="Graph with a public tender at the center, linked to names, agencies and terms extracted from the tender notice (in Portuguese)" class="img-projeto">
                 <a href="https://github.com/Feimac/extracaoDadosLLM" target="_blank" rel="noopener">View on GitHub</a>
             </article>
 
@@ -425,23 +430,23 @@
         <section id="contato" aria-labelledby="titulo-contato">
             <section id="grafo-contato" aria-labelledby="titulo-grafo">
                 <h2 id="titulo-grafo">Contact Network</h2>
-                <div id="grafico-contatos" role="img" aria-label="Interactive contact network showing connections between Felipe, GitHub, LinkedIn and Email"></div>
+                <div id="grafico-contatos" role="group" aria-label="Interactive contact network showing connections between Felipe, GitHub, LinkedIn and Email"></div>
             </section>
 
             <script src="https://d3js.org/d3.v7.min.js"></script>
             <script src="../script.js"></script>
 
             <h2 id="titulo-contato">Contact</h2>
-            <p>Have a question or want to work together? Fill in the form below.</p>
+            <p>Have a question or want to work together? Fill in the form below. All fields are required.</p>
 
             <form action="https://usebasin.com/f/9fea1db97df7" method="POST">
                 <div class="form-grupo">
                     <label for="nome">Name</label>
-                    <input type="text" id="nome" name="nome" required>
+                    <input type="text" id="nome" name="nome" autocomplete="name" required>
                 </div>
                 <div class="form-grupo">
                     <label for="email">Email</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
                 </div>
                 <div class="form-grupo">
                     <label for="mensagem">Message</label>
@@ -461,9 +466,9 @@
         </a> accessibility guidelines, aiming to provide a better experience for all users.
       </p>
       <ul class="footer-contato">
-        <li><i class="fa-brands fa-github"></i> <a href="https://github.com/Feimac" target="_blank" rel="noopener">/Feimac</a></li>
-        <li><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/felipe-snitynski-camillo-07b09a1b1/" target="_blank" rel="noopener">/felipe-snitynski-camillo</a></li>
-        <li><i class="fa-solid fa-envelope"></i> <a href="mailto:felipescamillo2018@gmail.com">felipescamillo2018@gmail.com</a></li>
+        <li><i class="fa-brands fa-github" aria-hidden="true"></i> <a href="https://github.com/Feimac" target="_blank" rel="noopener"><span class="so-leitor">GitHub: </span>/Feimac</a></li>
+        <li><i class="fa-brands fa-linkedin" aria-hidden="true"></i> <a href="https://www.linkedin.com/in/felipe-snitynski-camillo-07b09a1b1/" target="_blank" rel="noopener"><span class="so-leitor">LinkedIn: </span>/felipe-snitynski-camillo</a></li>
+        <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:felipescamillo2018@gmail.com">felipescamillo2018@gmail.com</a></li>
       </ul>
     </footer>
 

@@ -51,12 +51,7 @@
             font-weight: bold;
         }
 
-        /* Subtítulos (o cabeçalho fixo não cobre o título ao clicar no sumário) */
-        .artigo-leitura h2,
-        .artigo-leitura h3,
-        .artigo-leitura h4 {
-            scroll-margin-top: 90px;
-        }
+        /* Subtítulos */
         .artigo-leitura h3 {
             margin-top: 28px;
             font-size: 1.2em;
@@ -169,10 +164,14 @@
         .artigo-leitura thead th {
             background-color: var(--bg);
         }
+        /* nome de cada linha: cabeçalho para o leitor de tela, com o visual de célula comum */
+        .artigo-leitura tbody th[scope="row"] {
+            font-weight: normal;
+        }
         .tabela-processos table {
             min-width: 720px;
         }
-        .tabela-processos tbody th {
+        .tabela-processos tbody th[scope="rowgroup"] {
             background-color: #fafafa;
         }
 
@@ -234,10 +233,12 @@
     </style>
 </head>
 <body>
+    <a href="#conteudo" class="skip-link">Skip to content</a>
+
     <div id="particles-js"></div>
 
     <header>
-        <nav>
+        <nav aria-label="Main menu">
             <ul>
                 <li><a href="index.html">Back to Portfolio</a></li>
             </ul>
@@ -247,7 +248,7 @@
 
     <main id="conteudo">
         <section class="artigo-leitura">
-            <a href="index.html#artigos-pessoais" class="btn-voltar"><i class="fa-solid fa-arrow-left"></i> Back</a>
+            <a href="index.html#artigos-pessoais" class="btn-voltar"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back</a>
 
             <h1 id="digitalizacao-dos-processos-de-suporte-do-rh-desafios-e-perspectivas-com-bpm">BPM and Technology: Challenges and Prospects in Modeling HR Support Processes</h1>
             <div class="ficha-projeto">
@@ -323,42 +324,42 @@
             <tr><th scope="col">No.</th><th scope="col">Area</th><th scope="col">Request type</th><th scope="col">Primary</th><th scope="col">Expected impact</th></tr>
             </thead>
             <tbody>
-            <tr><td>1</td><th scope="rowgroup" rowspan="4">Contract Changes</th><td>Change of Internship Type</td><td>Indirect</td><td>Formalizes the switch between mandatory and non-mandatory internships and keeps the contract in line with the degree program's requirements.</td></tr>
-            <tr><td>2</td><td>Internship Certificate</td><td>Indirect</td><td>Gives interns the proof required by their educational institution and keeps the internship in good standing.</td></tr>
-            <tr><td>3</td><td>Change of Internship Hours</td><td>Indirect</td><td>Formalizes the adjustment of interns' working hours to the demands of their studies and makes the support given to the teams predictable.</td></tr>
-            <tr><td>4</td><td>Internship Stipend Adjustment</td><td>Indirect</td><td>Organizes the periodic reviews of the stipend and helps retain interns.</td></tr>
+            <tr><td>1</td><th scope="rowgroup" rowspan="4">Contract Changes</th><th scope="row">Change of Internship Type</th><td>Indirect</td><td>Formalizes the switch between mandatory and non-mandatory internships and keeps the contract in line with the degree program's requirements.</td></tr>
+            <tr><td>2</td><th scope="row">Internship Certificate</th><td>Indirect</td><td>Gives interns the proof required by their educational institution and keeps the internship in good standing.</td></tr>
+            <tr><td>3</td><th scope="row">Change of Internship Hours</th><td>Indirect</td><td>Formalizes the adjustment of interns' working hours to the demands of their studies and makes the support given to the teams predictable.</td></tr>
+            <tr><td>4</td><th scope="row">Internship Stipend Adjustment</th><td>Indirect</td><td>Organizes the periodic reviews of the stipend and helps retain interns.</td></tr>
             </tbody>
             <tbody>
-            <tr><td>5</td><th scope="rowgroup" rowspan="5">Benefits</th><td>Miscellaneous Benefits</td><td>Indirect</td><td>Handles benefit changes in a single channel, with an effect on employee satisfaction and retention.</td></tr>
-            <tr><td>6</td><td>Agreements and Partnerships</td><td>Indirect</td><td>Increases employee satisfaction and strengthens the retention of technical talent.</td></tr>
-            <tr><td>7</td><td>ID Badge</td><td><abbr title="Engineering design">P1</abbr></td><td>Quickly replaces the identification and access badge, so that losing or changing it does not interrupt project work.</td></tr>
-            <tr><td>8</td><td>Day Off</td><td><abbr title="Engineering design">P1</abbr></td><td>Organizes days off in advance, without compromising schedules and deliverables.</td></tr>
-            <tr><td>9</td><td>Vacation</td><td><abbr title="Engineering design">P1</abbr></td><td>Makes it possible to plan vacations and interns' leave and to reassign teams without affecting project deadlines.</td></tr>
+            <tr><td>5</td><th scope="rowgroup" rowspan="5">Benefits</th><th scope="row">Miscellaneous Benefits</th><td>Indirect</td><td>Handles benefit changes in a single channel, with an effect on employee satisfaction and retention.</td></tr>
+            <tr><td>6</td><th scope="row">Agreements and Partnerships</th><td>Indirect</td><td>Increases employee satisfaction and strengthens the retention of technical talent.</td></tr>
+            <tr><td>7</td><th scope="row">ID Badge</th><td><abbr title="Engineering design">P1</abbr></td><td>Quickly replaces the identification and access badge, so that losing or changing it does not interrupt project work.</td></tr>
+            <tr><td>8</td><th scope="row">Day Off</th><td><abbr title="Engineering design">P1</abbr></td><td>Organizes days off in advance, without compromising schedules and deliverables.</td></tr>
+            <tr><td>9</td><th scope="row">Vacation</th><td><abbr title="Engineering design">P1</abbr></td><td>Makes it possible to plan vacations and interns' leave and to reassign teams without affecting project deadlines.</td></tr>
             </tbody>
             <tbody>
-            <tr><td>10</td><th scope="rowgroup" rowspan="5">Documents</th><td>Submit a Medical Certificate</td><td><abbr title="Engineering design">P1</abbr></td><td>Records absences quickly, which helps plan the allocation of teams to projects.</td></tr>
-            <tr><td>11</td><td>Labor Documentation for Clients</td><td><abbr title="Contract management and billing">P3</abbr></td><td>Meets clients' contractual requirements, a condition for keeping contracts and receiving progress payments.</td></tr>
-            <tr><td>12</td><td>SAP Supplier Registration</td><td><abbr title="Engineering design">P1</abbr></td><td>Speeds up reimbursements, advances and expense payments for those working on projects.</td></tr>
-            <tr><td>13</td><td>Issuing of Statements</td><td><abbr title="Engineering design">P1</abbr></td><td>Provides the documents required by clients and government agencies without delaying project work.</td></tr>
-            <tr><td>14</td><td>PPP</td><td>Indirect</td><td>Keeps technical activities compliant with social security rules and reduces labor liabilities.</td></tr>
+            <tr><td>10</td><th scope="rowgroup" rowspan="5">Documents</th><th scope="row">Submit a Medical Certificate</th><td><abbr title="Engineering design">P1</abbr></td><td>Records absences quickly, which helps plan the allocation of teams to projects.</td></tr>
+            <tr><td>11</td><th scope="row">Labor Documentation for Clients</th><td><abbr title="Contract management and billing">P3</abbr></td><td>Meets clients' contractual requirements, a condition for keeping contracts and receiving progress payments.</td></tr>
+            <tr><td>12</td><th scope="row">SAP Supplier Registration</th><td><abbr title="Engineering design">P1</abbr></td><td>Speeds up reimbursements, advances and expense payments for those working on projects.</td></tr>
+            <tr><td>13</td><th scope="row">Issuing of Statements</th><td><abbr title="Engineering design">P1</abbr></td><td>Provides the documents required by clients and government agencies without delaying project work.</td></tr>
+            <tr><td>14</td><th scope="row">PPP</th><td>Indirect</td><td>Keeps technical activities compliant with social security rules and reduces labor liabilities.</td></tr>
             </tbody>
             <tbody>
-            <tr><td>15</td><th scope="rowgroup" rowspan="3">People Management</th><td>Opportunity Mapping</td><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Anticipates staffing needs for upcoming construction sites and projects and reduces the time needed to put teams together.</td></tr>
-            <tr><td>16</td><td>Hiring of Interns as Employees</td><td>Indirect</td><td>Turns interns into permanent (CLT) employees and keeps professionals already trained at the company on its projects.</td></tr>
-            <tr><td>17</td><td>CLT Pay Adjustment</td><td>Indirect</td><td>Makes pay decisions faster and traceable and helps retain key project professionals.</td></tr>
+            <tr><td>15</td><th scope="rowgroup" rowspan="3">People Management</th><th scope="row">Opportunity Mapping</th><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Anticipates staffing needs for upcoming construction sites and projects and reduces the time needed to put teams together.</td></tr>
+            <tr><td>16</td><th scope="row">Hiring of Interns as Employees</th><td>Indirect</td><td>Turns interns into permanent (CLT) employees and keeps professionals already trained at the company on its projects.</td></tr>
+            <tr><td>17</td><th scope="row">CLT Pay Adjustment</th><td>Indirect</td><td>Makes pay decisions faster and traceable and helps retain key project professionals.</td></tr>
             </tbody>
             <tbody>
-            <tr><td>18</td><th scope="rowgroup" rowspan="3">Pay and Working Hours</th><td>PPR</td><td>Indirect</td><td>Links the company's results to the engagement of the teams that carry out the projects.</td></tr>
-            <tr><td>19</td><td>Payroll Issues</td><td>Indirect</td><td>Corrects payroll discrepancies and ensures correct pay, reducing rework and interruptions for productive teams.</td></tr>
-            <tr><td>20</td><td>Time Clock Issues</td><td><abbr title="Engineering design">P1</abbr>, <abbr title="Contract management and billing">P3</abbr></td><td>Ensures reliable records of working hours, the basis for charging hours to projects and billing.</td></tr>
+            <tr><td>18</td><th scope="rowgroup" rowspan="3">Pay and Working Hours</th><th scope="row">PPR</th><td>Indirect</td><td>Links the company's results to the engagement of the teams that carry out the projects.</td></tr>
+            <tr><td>19</td><th scope="row">Payroll Issues</th><td>Indirect</td><td>Corrects payroll discrepancies and ensures correct pay, reducing rework and interruptions for productive teams.</td></tr>
+            <tr><td>20</td><th scope="row">Time Clock Issues</th><td><abbr title="Engineering design">P1</abbr>, <abbr title="Contract management and billing">P3</abbr></td><td>Ensures reliable records of working hours, the basis for charging hours to projects and billing.</td></tr>
             </tbody>
             <tbody>
-            <tr><td>21</td><th scope="rowgroup" rowspan="6">Health and Safety (SST)</th><td>Report an Accident or Incident</td><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Ensures an immediate response and legal record, which reduces stoppages and risks on construction sites and in the field.</td></tr>
-            <tr><td>22</td><td>Preparation of Legally Required Programs (PGR/PCMSO)</td><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Maintains the legal compliance required to work on construction sites and serve clients.</td></tr>
-            <tr><td>23</td><td>Mandatory Training</td><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Ensures the legal (for example, NR35) and technical qualifications required for mobilization and field work.</td></tr>
-            <tr><td>24</td><td>PPE</td><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Ensures the protection of field teams, a condition for mobilizing them and carrying out work on site.</td></tr>
-            <tr><td>25</td><td>Ergonomic Materials</td><td><abbr title="Engineering design">P1</abbr></td><td>Improves working conditions for designers and office staff, with an effect on productivity and on reducing medical leave.</td></tr>
-            <tr><td>26</td><td>Uniforms</td><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Standardizes and identifies teams on construction sites and at clients, meeting contractual and safety requirements.</td></tr>
+            <tr><td>21</td><th scope="rowgroup" rowspan="6">Health and Safety (SST)</th><th scope="row">Report an Accident or Incident</th><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Ensures an immediate response and legal record, which reduces stoppages and risks on construction sites and in the field.</td></tr>
+            <tr><td>22</td><th scope="row">Preparation of Legally Required Programs (PGR/PCMSO)</th><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Maintains the legal compliance required to work on construction sites and serve clients.</td></tr>
+            <tr><td>23</td><th scope="row">Mandatory Training</th><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Ensures the legal (for example, NR35) and technical qualifications required for mobilization and field work.</td></tr>
+            <tr><td>24</td><th scope="row">PPE</th><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Ensures the protection of field teams, a condition for mobilizing them and carrying out work on site.</td></tr>
+            <tr><td>25</td><th scope="row">Ergonomic Materials</th><td><abbr title="Engineering design">P1</abbr></td><td>Improves working conditions for designers and office staff, with an effect on productivity and on reducing medical leave.</td></tr>
+            <tr><td>26</td><th scope="row">Uniforms</th><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Standardizes and identifies teams on construction sites and at clients, meeting contractual and safety requirements.</td></tr>
             </tbody>
             </table>
             </div>
@@ -424,22 +425,22 @@
             </thead>
             <tbody>
             <tr>
-            <td>Recording the request</td>
+            <th scope="row">Recording the request</th>
             <td>Ticket with name, date and description of the items, plus a .docx form filled in manually</td>
             <td>Form on Zeev, with one item per row</td>
             </tr>
             <tr>
-            <td>Tracking deliveries</td>
+            <th scope="row">Tracking deliveries</th>
             <td>Manual transcription into a control spreadsheet</td>
             <td>Delivery status per item, recorded only once</td>
             </tr>
             <tr>
-            <td>History</td>
+            <th scope="row">History</th>
             <td>Hard to look up by employee</td>
             <td>History of each delivery, with date and person responsible</td>
             </tr>
             <tr>
-            <td>PPE, Uniforms and Ergonomic Materials</td>
+            <th scope="row">PPE, Uniforms and Ergonomic Materials</th>
             <td>Separate processes, with similar steps</td>
             <td>A single materials request workflow</td>
             </tr>
@@ -463,22 +464,22 @@
             </thead>
             <tbody>
             <tr>
-            <td>Recording the request</td>
+            <th scope="row">Recording the request</th>
             <td>Ticket with the description of the training, plus a .docx form filled in manually</td>
             <td>Form on Zeev, with one course per row</td>
             </tr>
             <tr>
-            <td>Control</td>
+            <th scope="row">Control</th>
             <td>Manual transcription into a control spreadsheet</td>
             <td>Single record, with history by employee</td>
             </tr>
             <tr>
-            <td>Follow-up</td>
+            <th scope="row">Follow-up</th>
             <td>No structured mechanism for deadlines and format</td>
             <td>Start date, deadline, format and location sent to the employee by automatic email</td>
             </tr>
             <tr>
-            <td>Completion</td>
+            <th scope="row">Completion</th>
             <td>No structured proof</td>
             <td>Certificates attached to the workflow and validated by SST</td>
             </tr>
@@ -502,22 +503,22 @@
             </thead>
             <tbody>
             <tr>
-            <td>Channel</td>
+            <th scope="row">Channel</th>
             <td>Email, spreadsheets and messages, with no standard</td>
             <td>Single form on Zeev</td>
             </tr>
             <tr>
-            <td>Information</td>
+            <th scope="row">Information</th>
             <td>Roles, period and profiles scattered across several documents</td>
             <td>Construction site, estimated date, roles, headcount and requirements in a structured record</td>
             </tr>
             <tr>
-            <td>View of future demand</td>
+            <th scope="row">View of future demand</th>
             <td>Hard to consolidate</td>
             <td>Lookup, tracking and updates in a single place</td>
             </tr>
             <tr>
-            <td>Decision history</td>
+            <th scope="row">Decision history</th>
             <td>Scattered across emails and spreadsheets</td>
             <td>Recorded in the workflow itself</td>
             </tr>

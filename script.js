@@ -1,6 +1,3 @@
-// Este script serve às duas versões do site: o idioma vem de <html lang="...">
-const emIngles = document.documentElement.lang.startsWith('en');
-
 // Aguarda o conteúdo da página carregar completamente
 window.addEventListener('DOMContentLoaded', () => {
 
@@ -215,13 +212,13 @@ function dragended(event, d, simulation) {
             dotsContainer = document.createElement('div');
             dotsContainer.className = 'carrosel-dots';
             dotsContainer.setAttribute('role', 'tablist');
-            dotsContainer.setAttribute('aria-label', emIngles ? 'Select carousel item' : 'Selecionar item do carrossel');
+            dotsContainer.setAttribute('aria-label', 'Selecionar item do carrossel');
 
             cards.forEach((card, i) => {
                 const dot = document.createElement('button');
                 dot.type = 'button';
                 dot.setAttribute('role', 'tab');
-                dot.setAttribute('aria-label', emIngles ? `Go to item ${i + 1}` : `Ir para o item ${i + 1}`);
+                dot.setAttribute('aria-label', `Ir para o item ${i + 1}`);
                 dot.addEventListener('click', () => {
                     track.scrollTo({
                         left: card.offsetLeft - track.offsetLeft,
@@ -270,8 +267,8 @@ function animacaoDeDigitacao() {
     const elementoTitulo = document.getElementById("titulo-animado");
     if (!elementoTitulo) return;
 
-    const textoCorreto = emIngles ? "Hi, my name is Felipe" : "Olá, meu nome é Felipe";
-    const textoErrado = emIngles ? "Hi, my name is Felpw" : "Olá, meu nome é Felpw";
+    const textoCorreto = "Olá, meu nome é Felipe";
+    const textoErrado = "Olá, meu nome é Felpw";
     const velocidadeDigitacao = 150;
     const velocidadeApagar = 100;
     const tempoPausa = 1000;
