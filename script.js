@@ -1,3 +1,9 @@
+// Este script serve às duas versões do site: o idioma vem de <html lang="...">
+const emIngles = document.documentElement.lang.startsWith('en');
+
+// Quem pede menos movimento nas configurações do sistema vê tudo já na posição final
+const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Aguarda o conteúdo da página carregar completamente
 window.addEventListener('DOMContentLoaded', () => {
 
@@ -8,15 +14,19 @@ window.addEventListener('DOMContentLoaded', () => {
     // Função que será executada ao rolar a página
     const onScroll = () => {
         const scrollY = window.scrollY;
+        // Em telas muito altas a página acaba antes de "Contato" chegar ao topo: no fim dela, é a seção atual
+        const noFim = scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
         sections.forEach(current => {
             const sectionHeight = current.offsetHeight;
-            const sectionTop = current.offsetTop - 80;
+            // Pelo menu, a seção para a 90px do topo (scroll-padding-top no style.css): com 100, já conta como atual
+            const sectionTop = current.offsetTop - 100;
             const sectionId = current.getAttribute('id');
 
             // Verifica se o link de navegação correspondente existe antes de tentar acessá-lo
             const navLink = document.querySelector(`nav a[href*=${sectionId}]`);
             if (navLink) {
-                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                const naSecao = scrollY > sectionTop && scrollY <= sectionTop + sectionHeight;
+                if (noFim ? sectionId === 'contato' : naSecao) {
                     navLink.classList.add('active-link');
                 } else {
                     navLink.classList.remove('active-link');
@@ -31,8 +41,23 @@ window.addEventListener('DOMContentLoaded', () => {
     const toggle = document.querySelector(".menu-toggle");
     const navMenu = document.querySelector("nav ul");
     if (toggle && navMenu) {
-        toggle.addEventListener("click", () => {
-            navMenu.classList.toggle("show");
+        const abrirMenu = (aberto) => {
+            navMenu.classList.toggle("show", aberto);
+            toggle.setAttribute("aria-expanded", aberto); // avisa o leitor de tela
+        };
+
+        toggle.addEventListener("click", () => abrirMenu(!navMenu.classList.contains("show")));
+
+        // Escolher um item fecha o menu, para ele não cobrir a seção
+        navMenu.addEventListener("click", (e) => {
+            if (e.target.closest("a")) abrirMenu(false);
+        });
+
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && navMenu.classList.contains("show")) {
+                abrirMenu(false);
+                toggle.focus();
+            }
         });
     }
 
@@ -60,11 +85,16 @@ function createGraph() {
     const container = document.getElementById("grafico-contatos");
     if (!container) return;
 
-    // Limpa SVG anterior (para evitar duplicação ao redimensionar)
-    d3.select("#grafico-contatos").select("svg").remove();
-
     const width = container.offsetWidth;
     const height = 400;
+
+    // No celular, rolar a página dispara "resize" sem mudar a largura:
+    // refazer o grafo nesse caso tiraria o foco de quem está em um dos links
+    const svgAnterior = d3.select("#grafico-contatos").select("svg");
+    if (!svgAnterior.empty() && +svgAnterior.attr("width") === width) return;
+
+    // Limpa SVG anterior (para evitar duplicação ao redimensionar)
+    svgAnterior.remove();
 
     const svg = d3.select("#grafico-contatos").append("svg")
         .attr("width", width)
@@ -78,20 +108,21 @@ function createGraph() {
 
     // Cria as linhas (links)
     const link = svg.append("g")
-        .attr("stroke", "#999")
-        .attr("stroke-opacity", 0.6)
+        .attr("stroke", "#767676")
         .selectAll("line")
         .data(contatos.links)
         .join("line")
         .attr("stroke-width", 2);
 
-    // Cria os nós
+    // Cria os nós. São links de verdade, para funcionar também pelo teclado e pelo leitor de tela
     const nodeGroup = svg.append("g")
-        .selectAll("g")
+        .selectAll("a")
         .data(contatos.nodes)
-        .join("g")
+        .join("a")
+        .attr("href", d => d.url || null)
+        .attr("target", d => d.url?.startsWith("http") ? "_blank" : null)
+        .attr("rel", "noopener")
         .style("cursor", "pointer")
-        .on("click", (event, d) => { if (d.url) window.open(d.url, "_blank"); })
         .on("mouseover", function() {
             d3.select(this).select("circle").transition().duration(200).attr("r", 35);
             d3.select(this).select("foreignObject").transition().duration(200)
@@ -111,7 +142,7 @@ function createGraph() {
     // Círculos de fundo dos nós
     nodeGroup.append("circle")
         .attr("r", 30)
-        .attr("fill", d => d.group === 1 ? "#1a73e8" : "#ff9800");
+        .attr("fill", d => d.group === 1 ? "#1a73e8" : "#e65100");
 
     // Ícones Font Awesome usando foreignObject
     nodeGroup.append("foreignObject")
@@ -120,7 +151,7 @@ function createGraph() {
         .attr("width", 30)
         .attr("height", 30)
         .html(d => `
-            <i class="${
+            <i aria-hidden="true" class="${
                 d.id === 'GitHub' ? 'fa-brands fa-github' :
                 d.id === 'LinkedIn' ? 'fa-brands fa-linkedin' :
                 d.id === 'Email' ? 'fa-solid fa-envelope' :
@@ -138,14 +169,20 @@ function createGraph() {
         .attr("fill", "var(--text)");
 
     // Atualiza posições dinamicamente
-    simulation.on("tick", () => {
+    const atualizarPosicoes = () => {
         link
             .attr("x1", d => d.source.x)
             .attr("y1", d => d.source.y)
             .attr("x2", d => d.target.x)
             .attr("y2", d => d.target.y);
         nodeGroup.attr("transform", d => `translate(${d.x},${d.y})`);
-    });
+    };
+    simulation.on("tick", atualizarPosicoes);
+
+    if (reduzirMovimento) {
+        simulation.stop().tick(300);
+        atualizarPosicoes();
+    }
 }
 
 // Funções de arrasto
@@ -166,7 +203,6 @@ function dragended(event, d, simulation) {
     d.fy = null;
 }
     const wrappers = document.querySelectorAll('.carrosel-wrapper');
-    const reduzirMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     wrappers.forEach(inicializarCarrossel);
 
@@ -198,7 +234,7 @@ function dragended(event, d, simulation) {
         // ---------- Setas inteligentes (#1) ----------
         function atualizarBotoes() {
             const scrollEnd = track.scrollWidth - track.clientWidth - 1;
-            if (btnLeft)  btnLeft.disabled  = track.scrollLeft <= 0;
+            if (btnLeft)  btnLeft.disabled  = track.scrollLeft <= 1;
             if (btnRight) btnRight.disabled = track.scrollLeft >= scrollEnd;
             atualizarDots();
         }
@@ -211,14 +247,13 @@ function dragended(event, d, simulation) {
             if (cards.length <= 1) return;
             dotsContainer = document.createElement('div');
             dotsContainer.className = 'carrosel-dots';
-            dotsContainer.setAttribute('role', 'tablist');
-            dotsContainer.setAttribute('aria-label', 'Selecionar item do carrossel');
+            dotsContainer.setAttribute('role', 'group');
+            dotsContainer.setAttribute('aria-label', emIngles ? 'Select carousel item' : 'Selecionar item do carrossel');
 
             cards.forEach((card, i) => {
                 const dot = document.createElement('button');
                 dot.type = 'button';
-                dot.setAttribute('role', 'tab');
-                dot.setAttribute('aria-label', `Ir para o item ${i + 1}`);
+                dot.setAttribute('aria-label', emIngles ? `Go to item ${i + 1}` : `Ir para o item ${i + 1}`);
                 dot.addEventListener('click', () => {
                     track.scrollTo({
                         left: card.offsetLeft - track.offsetLeft,
@@ -248,7 +283,10 @@ function dragended(event, d, simulation) {
         }
 
         // ---------- Navegação por teclado (setas ← →) ----------
+        // O leitor de tela anuncia o trilho com o título da seção (ex.: "Artigos Pessoais")
         track.setAttribute('tabindex', '0');
+        track.setAttribute('role', 'group');
+        track.setAttribute('aria-labelledby', track.closest('section').getAttribute('aria-labelledby'));
         track.addEventListener('keydown', (e) => {
             if (e.key === 'ArrowRight') { e.preventDefault(); rolar(1);  }
             if (e.key === 'ArrowLeft')  { e.preventDefault(); rolar(-1); }
@@ -267,18 +305,27 @@ function animacaoDeDigitacao() {
     const elementoTitulo = document.getElementById("titulo-animado");
     if (!elementoTitulo) return;
 
-    const textoCorreto = "Olá, meu nome é Felipe";
-    const textoErrado = "Olá, meu nome é Felpw";
-    const velocidadeDigitacao = 150;
-    const velocidadeApagar = 100;
-    const tempoPausa = 1000;
+    // A digitação é só visual: o leitor de tela lê o texto completo, em .so-leitor
+    const digitado = elementoTitulo.querySelector(".digitado");
+    const textoCorreto = emIngles ? "Hi, my name is Felipe" : "Olá, meu nome é Felipe";
+    const textoErrado = emIngles ? "Hi, my name is Felpw" : "Olá, meu nome é Felpw";
+
+    if (reduzirMovimento) {
+        digitado.textContent = textoCorreto;
+        return;
+    }
+
+    // Com estes tempos, a animação inteira acaba em menos de 5 segundos (WCAG 2.2.2)
+    const velocidadeDigitacao = 90;
+    const velocidadeApagar = 80;
+    const tempoPausa = 600;
 
     elementoTitulo.classList.add("cursor-piscando");
 
     function digitar(texto, callback) {
         let i = 0;
         const intervalo = setInterval(() => {
-            elementoTitulo.innerHTML += texto.charAt(i);
+            digitado.textContent += texto.charAt(i);
             i++;
             if (i > texto.length - 1) {
                 clearInterval(intervalo);
@@ -290,7 +337,7 @@ function animacaoDeDigitacao() {
     function apagar(caracteres, callback) {
         let i = 0;
         const intervalo = setInterval(() => {
-            elementoTitulo.innerHTML = elementoTitulo.innerHTML.slice(0, -1);
+            digitado.textContent = digitado.textContent.slice(0, -1);
             i++;
             if (i >= caracteres) {
                 clearInterval(intervalo);
@@ -304,7 +351,7 @@ function animacaoDeDigitacao() {
             digitar("ipe", () => {
                 setTimeout(() => {
                     elementoTitulo.classList.remove("cursor-piscando");
-                }, tempoPausa * 2);
+                }, tempoPausa);
             });
         });
     });

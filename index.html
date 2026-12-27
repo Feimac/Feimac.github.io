@@ -12,33 +12,43 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     <link rel="stylesheet" href="style.css">
     <link rel="canonical" href="https://feimac.github.io/" />
+    <!-- Versões da página por idioma (para os buscadores) -->
+    <link rel="alternate" hreflang="pt" href="https://feimac.github.io/" />
+    <link rel="alternate" hreflang="en" href="https://feimac.github.io/en/" />
     <!-- Contagem de acessos (GoatCounter) -->
     <script data-goatcounter="https://feimac.goatcounter.com/count"
             async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
+    <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
     <div id="particles-js"></div>
 
     <header>
         <nav role="navigation" aria-label="Menu principal">
-            <button class="menu-toggle" aria-label="Abrir menu">
-                <i class="fa fa-bars"></i>
+            <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+                <i class="fa fa-bars" aria-hidden="true"></i>
             </button>
-            <ul>
+            <ul id="menu">
                 <li><a href="#sobre">Sobre Mim</a></li>
+                <li><a href="#formacao">Formação</a></li>
                 <li><a href="#artigos-pessoais">Artigos Pessoais</a></li> 
                 <li><a href="#artigos-academicos">Artigos Acadêmicos</a></li> 
+                <li><a href="#palestras">Palestras</a></li>
                 <li><a href="#videos">Vídeos</a></li>
                 <li><a href="#projetos">Projetos</a></li>
                 <li><a href="#contato">Contato</a></li>
             </ul>
+            <a href="en/index.html" class="idioma" lang="en" hreflang="en"><i class="fa-solid fa-globe" aria-hidden="true"></i> English</a>
         </nav>
     </header>
 
     <main id="conteudo" role="main">
         <section class="intro-animada">
-            <h1 id="titulo-animado"></h1> 
+            <h1 id="titulo-animado">
+                <span class="so-leitor">Olá, meu nome é Felipe</span>
+                <span class="digitado" aria-hidden="true"></span>
+            </h1>
         </section>
 
         <section id="sobre" aria-labelledby="titulo-sobre">
@@ -79,19 +89,43 @@
                         </a>
                     </div>
                     <div class="experiencia-detalhes">
-                        <h3>Estágio em Inteligência Artificial e Análise de Dados</h3>
+                        <h3>Analista de Automação</h3>
                         <p class="empresa-nome">
                             <a href="https://www.intertechne.com.br/" target="_blank" rel="noopener noreferrer">
                                 Intertechne
                             </a>
                         </p>
-                        <p class="periodo">Outubro 2025 – Atual</p>
+                        <p class="periodo">Maio 2026 – Atual</p>
                         <ul>
-                            <li>Desenvolvimento e implementação de modelos de Machine Learning para análise de dados e automação de processos.</li>
-                            <li>Criação de scripts em Python para automatizar tarefas repetitivas e otimizar a eficiência operacional.</li>
+                            <li>Automatizo processos de engenharia e de negócio, como a elaboração de propostas comerciais e a emissão de <abbr title="Anotações de Responsabilidade Técnica">ARTs</abbr>, do levantamento com as áreas à solução em produção.</li>
+                            <li>Conduzi de ponta a ponta a transformação digital do atendimento aos colaboradores, com 26 processos redesenhados e automatizados. <a href="bpm-rh.html">Veja o estudo de caso</a>.</li>
+                            <li>Na equipe de Gestão de Dados, Automação e Inteligência Artificial, conecto processos, sistemas e dados corporativos com BPMN, Zeev, Power Automate, SQL e Python.</li>
                         </ul>
                     </div>
                 </article>
+
+                <article class="experiencia-item">
+                    <div class="experiencia-logo">
+                        <a href="https://www.intertechne.com.br/" target="_blank" rel="noopener noreferrer" aria-label="Visitar site da Intertechne">
+                            <img src="img/logo-intertechne.jpg" alt="Logo da Intertechne" class="logo-empresa">
+                        </a>
+                    </div>
+                    <div class="experiencia-detalhes">
+                        <h3>Estágio em Automação e Inteligência Artificial</h3>
+                        <p class="empresa-nome">
+                            <a href="https://www.intertechne.com.br/" target="_blank" rel="noopener noreferrer">
+                                Intertechne
+                            </a>
+                        </p>
+                        <p class="periodo">Outubro 2025 – Junho 2026</p>
+                        <ul>
+                            <li>Identifiquei, propus e implantei a digitalização de um processo que passava por várias áreas da empresa, eliminando o vaivém de planilhas e assinaturas em papel.</li>
+                            <li>Desenvolvi modelos de Machine Learning para análise de dados e automação de processos.</li>
+                            <li>Automatizei aprovações, documentos e assinaturas digitais, com integração aos sistemas corporativos.</li>
+                        </ul>
+                    </div>
+                </article>
+
                 <article class="experiencia-item">
                     <div class="experiencia-logo">
                         <a href="https://www.gov.br/cnpq/pt-br/" target="_blank" rel="noopener noreferrer" aria-label="Visitar site do CNPq">
@@ -139,6 +173,61 @@
 
             </div>
         </section>
+        <!-- Seção de Formação, Competências, Certificados e Idiomas -->
+        <section id="formacao" aria-labelledby="titulo-formacao">
+            <h2 id="titulo-formacao">Formação e Competências</h2>
+
+            <article class="experiencia-item">
+                <div class="experiencia-logo">
+                    <a href="https://www.utfpr.edu.br/" target="_blank" rel="noopener noreferrer" aria-label="Visitar site da UTFPR">
+                        <img src="img/logo-utfpr.png" alt="Logo da Universidade Tecnológica Federal do Paraná" class="logo-empresa">
+                    </a>
+                </div>
+                <div class="experiencia-detalhes">
+                    <h3>Bacharelado em Sistemas de Informação</h3>
+                    <p class="empresa-nome">Universidade Tecnológica Federal do Paraná</p>
+                    <p class="periodo">Julho 2022 – Junho 2027 (previsão)</p>
+                    <p>TCC concluído: <a href="#p-tcc">índice de desgaste viário de Curitiba</a>.</p>
+                </div>
+            </article>
+
+            <h3>Competências</h3>
+            <h4>Processos</h4>
+            <ul class="lista-tags">
+                <li>BPM</li>
+                <li>BPMN</li>
+                <li>DMN</li>
+                <li>Zeev</li>
+                <li>Levantamento de requisitos</li>
+            </ul>
+            <h4>Automação e integração</h4>
+            <ul class="lista-tags">
+                <li>Power Automate</li>
+                <li>APIs REST</li>
+                <li>Python</li>
+            </ul>
+            <h4>Dados e IA</h4>
+            <ul class="lista-tags">
+                <li>SQL</li>
+                <li>PostGIS</li>
+                <li>GeoPandas</li>
+                <li>Neo4j</li>
+                <li>Power BI</li>
+                <li>Machine Learning</li>
+                <li>LLMs e RAG</li>
+            </ul>
+
+            <h3>Certificados</h3>
+            <ul>
+                <li><a href="https://www.coursera.org/account/accomplishments/verify/C51G2O96YSO5" target="_blank" rel="noopener noreferrer" lang="en">Python for Data Science, AI &amp; Development</a>, IBM (Março 2025)</li>
+                <li><a href="https://coursera.org/verify/HUIU9XOQ5YF3" target="_blank" rel="noopener noreferrer" lang="en">What is Data Science?</a>, IBM (Outubro 2024)</li>
+                <li><a href="https://coursera.org/verify/9CEOJYKX991C" target="_blank" rel="noopener noreferrer" lang="en">Introduction to Data Engineering</a>, IBM (Outubro 2024)</li>
+            </ul>
+
+            <h3>Idiomas</h3>
+            <p>Inglês avançado.</p>
+        </section>
+
         <!-- Seção de Artigos Pessoais -->
         <section id="artigos-pessoais" aria-labelledby="titulo-artigos-pessoais">
             <h2 id="titulo-artigos-pessoais">Artigos Pessoais</h2>
@@ -146,7 +235,7 @@
             <div class="carrosel-container">
                 <div class="carrosel-wrapper">
                     <button class="btn-scroll btn-left" aria-label="Rolar para a esquerda">
-                        <i class="fa-solid fa-chevron-left"></i>
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
                     </button>
                     
                     <div class="carrosel-track">
@@ -154,7 +243,7 @@
                             <div class="card-conteudo">
                                 <h3>BPM e Tecnologia: Desafios e perspectivas da modelagem dos processos de suporte do RH</h3>
                                 <p>Este trabalho apresenta o mapeamento, a remodelagem e a implementação BPMS dos processos de suporte do Serviço de Atendimento ao Colaborador do RH (SACRH) da Intertechne, conduzidos entre julho e outubro de 2026. O projeto seguiu o ciclo de vida BPM (Business Process Management)</p>
-                                <span class="ler-mais">Ler artigo <i class="fa-solid fa-arrow-right"></i></span>
+                                <span class="ler-mais">Ler artigo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
                         </a>
 
@@ -162,7 +251,7 @@
                             <div class="card-conteudo">
                                 <h3>Desenvolvimento de um Robô Autônomo: Relatório Final de Robótica Móvel</h3>
                                 <p>Este relatório documenta o projeto e desenvolvimento de um robô autônomo. O documento aborda a arquitetura do sistema, os desafios técnicos enfrentados e as metodologias aplicadas para a navegação e operação, apresentando os resultados e conclusões obtidas ao longo do estudo.</p>
-                                <span class="ler-mais">Ler artigo <i class="fa-solid fa-arrow-right"></i></span>
+                                <span class="ler-mais">Ler artigo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
                         </a>
 
@@ -170,13 +259,13 @@
                             <div class="card-conteudo">
                                 <h3>Computação, reciclagem de computadores e cooperativismo: Uma proposta de pesquisa fundamentada em Tecnologia Social</h3>
                                 <p>Fundamentado na Tecnologia Social e na Economia Solidária, este projeto propõe mapear, de forma participativa, os processos de recebimento, triagem, classificação, armazenamento e destinação de componentes de computadores em uma cooperativa de Curitiba (PR). Adota-se a pesquisa-ação como abordagem metodológica, articulando observação direta, entrevistas semiestruturadas, análise documental e oficinas de validação.</p>
-                                <span class="ler-mais">Ler artigo <i class="fa-solid fa-arrow-right"></i></span>
+                                <span class="ler-mais">Ler artigo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
                         </a>
                     </div>
                     
                     <button class="btn-scroll btn-right" aria-label="Rolar para a direita">
-                        <i class="fa-solid fa-chevron-right"></i>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -189,43 +278,58 @@
             <div class="carrosel-container">
                 <div class="carrosel-wrapper">
                     <button class="btn-scroll btn-left" aria-label="Rolar para a esquerda">
-                        <i class="fa-solid fa-chevron-left"></i>
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
                     </button>
                     
                     <div class="carrosel-track">
                         <a href="https://doi.org/10.1109/INDUSCON66435.2025.11241241" target="_blank" class="carrosel-card">
                             <div class="card-conteudo">
-                                <span style="font-size: 0.8em; color: #777; text-transform: uppercase; letter-spacing: 1px;">Artigo Acadêmico</span>
-                                <h3>Machine Learning for Forecasting Public Transport Delays: A Case Study for Smart Cities Applications</h3>
-                                <p>This study explores the application of Machine Learning techniques to predict delays in a public bus system, using the city of Curitiba, Brazil, as a case study. Leveraging historical data on vehicle operations, the research frames the problem as a binary classification task, determining whether a bus is “DELAYED” or “ON TIME” at a specific moment.</p>
-                                <span class="ler-mais">Acessar o Artigo <i class="fa-solid fa-arrow-right"></i></span>
+                                <span style="font-size: 0.8em; color: #666; text-transform: uppercase; letter-spacing: 1px;">Artigo Acadêmico</span>
+                                <h3 lang="en">Machine Learning for Forecasting Public Transport Delays: A Case Study for Smart Cities Applications</h3>
+                                <p lang="en">This study explores the application of Machine Learning techniques to predict delays in a public bus system, using the city of Curitiba, Brazil, as a case study. Leveraging historical data on vehicle operations, the research frames the problem as a binary classification task, determining whether a bus is “DELAYED” or “ON TIME” at a specific moment.</p>
+                                <span class="ler-mais">Acessar o Artigo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
                         </a>
 
                         <a href="https://www.even3.com.br/anais/seisicite2024/968618-identificacao-de-padroes-de-atrasos-no-transporte-publico-de-curitiba" target="_blank" class="carrosel-card">
                             <div class="card-conteudo">
-                                <span style="font-size: 0.8em; color: #777; text-transform: uppercase; letter-spacing: 1px;">Iniciação Científica</span>
+                                <span style="font-size: 0.8em; color: #666; text-transform: uppercase; letter-spacing: 1px;">Iniciação Científica</span>
                                 <h3>Identificação de Padrões De Atrasos no Transporte Público de Curitiba</h3>
                                 <p>Este estudo identifica padrões de atrasos no transporte público de Curitiba, focando nas linhas do sistema Bus Rapid Transit (BRT). Utilizamos análise de dados para modelagem e identificação de pontos críticos em cinco linhas principais com dados extraídos das APIs da Urbanização de Curitiba S.A. (URBS).</p>
-                                <span class="ler-mais">Acessar artigo <i class="fa-solid fa-arrow-right"></i></span>
+                                <span class="ler-mais">Acessar artigo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
                         </a>
 
                         <a href="https://aisel.aisnet.org/isla2025/22/" target="_blank" class="carrosel-card">
                             <div class="card-conteudo">
-                                <span style="font-size: 0.8em; color: #777; text-transform: uppercase; letter-spacing: 1px;">Artigo Acadêmico</span>
+                                <span style="font-size: 0.8em; color: #666; text-transform: uppercase; letter-spacing: 1px;">Artigo Acadêmico</span>
                                 <h3>Variação Altimétrica nas Rotas do Transporte Coletivo</h3>
-                                <p>Efficient vehicle maintenance is vital for mobility, logistics, and construction companies. Although timely maintenance decisions have traditionally relied on data analysis and forecasting, manufacturer services are often costly or require additional infrastructure. We propose a new method to overcome these limitations by leveraging existing route‑planning features to develop a vehicle wear index from GIS data. In this context, this work‑in‑progress addresses the challenge of accurately quantifying elevation variation along Curitiba’s public transport routes.</p>
-                                <span class="ler-mais">Acessar publicação <i class="fa-solid fa-arrow-right"></i></span>
+                                <p lang="en">Efficient vehicle maintenance is vital for mobility, logistics, and construction companies. Although timely maintenance decisions have traditionally relied on data analysis and forecasting, manufacturer services are often costly or require additional infrastructure. We propose a new method to overcome these limitations by leveraging existing route‑planning features to develop a vehicle wear index from GIS data. In this context, this work‑in‑progress addresses the challenge of accurately quantifying elevation variation along Curitiba’s public transport routes.</p>
+                                <span class="ler-mais">Acessar publicação <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
                         </a>
                     </div>
                     
                     <button class="btn-scroll btn-right" aria-label="Rolar para a direita">
-                        <i class="fa-solid fa-chevron-right"></i>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
+        </section>
+
+        <!-- Seção de Palestras e Apresentações -->
+        <section id="palestras" aria-labelledby="titulo-palestras">
+            <h2 id="titulo-palestras">Palestras e Apresentações</h2>
+
+            <article class="projeto" aria-labelledby="a-sicite">
+                <h3 id="a-sicite">Aplicação de algoritmos para identificação de comportamentos de direção de motoristas</h3>
+                <p><strong>XXXI <abbr title="Seminário de Iniciação Científica e Tecnológica da UTFPR">SICITE</abbr>, 2026.</strong> Apresentei minha pesquisa de iniciação científica (CNPq), que usa dados veiculares para identificar padrões e perfis de condução. Orientação da professora Marcella Scoczynski.</p>
+            </article>
+
+            <article class="projeto" aria-labelledby="a-bpm">
+                <h3 id="a-bpm">BPM na prática: palestra convidada na UTFPR</h3>
+                <p><strong>Setembro de 2026.</strong> A convite da professora Marcia Hino, levei minha experiência com <abbr title="Business Process Management">BPM</abbr> no mercado à disciplina de Modelagem de Processos de Negócios, a mesma que cursei um ano antes.</p>
+            </article>
         </section>
 
         <!-- NOVA SEÇÃO: Vídeos -->
@@ -235,32 +339,32 @@
             <div class="carrosel-container">
                 <div class="carrosel-wrapper">
                     <button class="btn-scroll btn-left" aria-label="Rolar para a esquerda">
-                        <i class="fa-solid fa-chevron-left"></i>
+                        <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
                     </button>
                     
                     <div class="carrosel-track">
                         <a href="https://www.youtube.com/@FelipeSnitynskiCamillo" target="_blank" rel="noopener noreferrer" class="carrosel-card">
                             <div class="card-conteudo">
-                                <span style="font-size: 2em; color: #ff0000; margin-bottom: 10px;"><i class="fa-brands fa-youtube"></i></span>
+                                <span style="font-size: 2em; color: #ff0000; margin-bottom: 10px;"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
                                 <h3>Playlist Modelagem de Processos em Negócios</h3>
                                 <p>Playlist de vídeos sobre BPM (Estágio Inicial).</p>
-                                <span class="ler-mais">Assistir vídeo <i class="fa-solid fa-play"></i></span>
+                                <span class="ler-mais">Assistir vídeo <i class="fa-solid fa-play" aria-hidden="true"></i></span>
                             </div>
                         </a>
 
                         <a href="https://www.youtube.com/@FelipeSnitynskiCamillo" target="_blank" rel="noopener noreferrer" class="carrosel-card">
                             <div class="card-conteudo">
-                                <span style="font-size: 2em; color: #ff0000; margin-bottom: 10px;"><i class="fa-brands fa-youtube"></i></span>
+                                <span style="font-size: 2em; color: #ff0000; margin-bottom: 10px;"><i class="fa-brands fa-youtube" aria-hidden="true"></i></span>
                                 <h3>Playlist de vídeos sobre Sistemas Inteligentes </h3>
                                 <p>Playlist de vídeos sobre Sistemas Inteligentes (Estágio Inicial).</p>
-                                <span class="ler-mais">Assistir vídeo <i class="fa-solid fa-play"></i></span>
+                                <span class="ler-mais">Assistir vídeo <i class="fa-solid fa-play" aria-hidden="true"></i></span>
                             </div>
                         </a>
 
                     </div>
                     
                     <button class="btn-scroll btn-right" aria-label="Rolar para a direita">
-                        <i class="fa-solid fa-chevron-right"></i>
+                        <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
                     </button>
                 </div>
             </div>
@@ -268,6 +372,27 @@
         <section id="projetos" aria-labelledby="titulo-projetos">
             <h2 id="titulo-projetos">Projetos</h2>
             
+            <article class="projeto" aria-labelledby="p-tcc">
+                <h3 id="p-tcc">Quais ruas de Curitiba mais desgastam os veículos? (TCC)</h3>
+                <p>Adaptei um índice que mede o desgaste que cada rua pode causar aos veículos, combinando o relevo com a quantidade de semáforos, lombadas e faixas de pedestre. Ele pode ajudar quem cuida de frotas, como as de ônibus, a planejar revisões considerando por onde cada veículo roda, além da quilometragem. Como usa dados abertos, o método pode ser levado a outras cidades com alguns ajustes. Feito com Python, GeoPandas e PostGIS, sob orientação da professora Nádia P. Kozievitch.</p>
+                <img src="img/tcc-mapa-desgaste.png" alt="Mapa de Curitiba com as ruas coloridas pelo índice de desgaste, do verde (baixo) ao vermelho (alto), com os valores mais altos concentrados na região central" class="img-projeto" loading="lazy">
+                <p>As ruas que mais desgastam os veículos, em vermelho no mapa, se concentram na região central da cidade.</p>
+                <p>Dados: © colaboradores do OpenStreetMap e IPPUC. Mapa base: © CARTO.</p>
+                <a href="https://github.com/Feimac/TCC-Final" target="_blank" rel="noopener">Ver no GitHub</a>
+            </article>
+
+            <article class="projeto" aria-labelledby="p-sacrh">
+                <h3 id="p-sacrh">SACRH: 26 processos digitalizados na Intertechne</h3>
+                <p>Conduzi o redesenho e a automação do atendimento aos colaboradores da Intertechne, do mapeamento à entrada em produção. Formulários e planilhas de controle deram lugar a fluxos em <abbr title="Business Process Model and Notation">BPMN</abbr> na plataforma Zeev, com regras validadas automaticamente e um mapa interativo que orienta o colaborador até o chamado certo.</p>
+                <img src="img/mapa.png" alt="Mapa interativo de solicitações no formulário do SACRH" class="img-projeto" loading="lazy">
+                <a href="bpm-rh.html">Ler o estudo de caso</a>
+            </article>
+
+            <article class="projeto" aria-labelledby="p-frequencia">
+                <h3 id="p-frequencia">Digitalização da folha de frequência dos estagiários</h3>
+                <p>A folha de frequência dos estagiários da Intertechne misturava assinatura em papel e digital, e cada divergência de horário gerava retrabalho para estagiários, gestores e RH. Mapeei o processo de ponta a ponta, propus a mudança e implantei a versão digital no Zeev, com responsáveis definidos e registro de cada etapa.</p>
+            </article>
+
             <article class="projeto" aria-labelledby="p1">
                 <h3 id="p1">Implementação de um sistema <abbr title="Retrieval-Augmented Generation">RAG</abbr> para pós-graduação da UTFPR</h3>
                 <p>Durante meu estágio na UTFPR tive a oportunidade de trabalhar com os programas de Pós-Graduação, auxiliando nos processos de coleta de dados e organização de informações dentro dos programas. Nesse período, pude notar a dificuldade que discentes e docentes enfrentam na hora de procurar algum regulamento dentre diversos documentos. Por exemplo, um dos programas possui quinze documentos entre regulamentos internos e externos. A partir desse problema, busquei desenvolver um sistema baseado em <abbr title="Large Language Model">LLM</abbr> restrito a documentos do setor para responder dúvidas do corpo acadêmico, visando simplificar o processo de busca de informações dentro dos programas.</p>
@@ -278,15 +403,20 @@
             <article class="projeto" aria-labelledby="p2">
                 <h3 id="p2">Estudo de caso: Extração de informações utilizando técnicas de PLN</h3>
                 <p>Durante a implementação do sistema RAG para os programas de pós, surgiu uma grande dificuldade que me instigou a iniciar um projeto de <abbr title="Iniciação Científica">IC</abbr> na área de PLN. O problema foi: como extrair informações de centenas de arquivos com formatos diferentes? A proposta da IC foi buscar formas de extrair informações sobre licitações públicas e estruturá-las em um banco de dados para futuras análises. Como resultado, foi possível extrair e estruturar informações dentro de um banco de dados baseado em grafos, no modelo Objeto-Informação-Pessoa.</p>
-                <img src="img/processamento_linguagem.jpg" alt="Exemplo de análise de documentos usando PLN" class="img-projeto">
+                <img src="img/processamento_linguagem.jpg" alt="Grafo com uma licitação no centro, ligada a nomes, órgãos e termos extraídos do edital" class="img-projeto">
                 <a href="https://github.com/Feimac/extracaoDadosLLM" target="_blank" rel="noopener">Ver no GitHub</a>
             </article>
 
             <article class="projeto" aria-labelledby="p3">
                 <h3 id="p3">Aplicação de Inteligência Computacional no contexto de Smart Cities</h3>
                 <p>Esse projeto surgiu do meu interesse na área do urbanismo, buscando integrar urbanismo e sistemas de informação. Tive a oportunidade de aplicar algoritmos de Machine Learning para a análise de padrões no transporte urbano de Curitiba, visando localizar gargalos e lacunas no sistema. Como resultados, foi possível mapear áreas com mais atrasos na cidade, juntamente com a aplicação de regressão polinomial para prever atrasos com base na relação entre localização e histórico de atrasos.</p>
-                <img src="img/smart_cities.jpg" alt="Mapa e gráficos de análise de transporte em Smart Cities" class="img-projeto">
+                <img src="img/smart_cities.jpg" alt="Felipe apresentando sua pesquisa no SEI/SICITE, ao lado de uma tela com o slide de título" class="img-projeto">
                 <a href="https://github.com/Feimac/IniciacaoCientifica" target="_blank" rel="noopener">Ver no GitHub</a>
+            </article>
+
+            <article class="projeto" aria-labelledby="p-prompt">
+                <h3 id="p-prompt">Engenharia de prompt para problemas reais (projeto de extensão)</h3>
+                <p>De dezembro de 2024 a março de 2025, participei de um projeto de extensão da UTFPR que usava modelos de linguagem, como ChatGPT e Llama, para resolver problemas trazidos pela comunidade. O trabalho ia da criação de prompts sob medida à capacitação de estudantes e usuários.</p>
             </article>
 
             <article class="projeto" aria-labelledby="p4">
@@ -299,23 +429,23 @@
         <section id="contato" aria-labelledby="titulo-contato">
             <section id="grafo-contato" aria-labelledby="titulo-grafo">
                 <h2 id="titulo-grafo">Rede de Contatos</h2>
-                <div id="grafico-contatos" role="img" aria-label="Rede de contatos interativa mostrando conexões entre Felipe, GitHub, LinkedIn e E-mail"></div>
+                <div id="grafico-contatos" role="group" aria-label="Rede de contatos interativa mostrando conexões entre Felipe, GitHub, LinkedIn e E-mail"></div>
             </section>
 
             <script src="https://d3js.org/d3.v7.min.js"></script>
             <script src="script.js"></script>
             
             <h2 id="titulo-contato">Contato</h2>
-            <p>Tem alguma pergunta ou gostaria de trabalhar junto? Preencha o formulário abaixo.</p>
+            <p>Tem alguma pergunta ou gostaria de trabalhar junto? Preencha o formulário abaixo. Todos os campos são obrigatórios.</p>
 
             <form action="https://usebasin.com/f/9fea1db97df7" method="POST">
                 <div class="form-grupo">
                     <label for="nome">Nome</label>
-                    <input type="text" id="nome" name="nome" required>
+                    <input type="text" id="nome" name="nome" autocomplete="name" required>
                 </div>
                 <div class="form-grupo">
                     <label for="email">E-mail</label>
-                    <input type="email" id="email" name="email" required>
+                    <input type="email" id="email" name="email" autocomplete="email" required>
                 </div>
                 <div class="form-grupo">
                     <label for="mensagem">Mensagem</label>
@@ -335,9 +465,9 @@
         </a>, visando proporcionar melhor experiência a todos os usuários.
       </p>
       <ul class="footer-contato">
-        <li><i class="fa-brands fa-github"></i> <a href="https://github.com/Feimac" target="_blank" rel="noopener">/Feimac</a></li>
-        <li><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/felipe-snitynski-camillo-07b09a1b1/" target="_blank" rel="noopener">/felipe-snitynski-camillo</a></li>
-        <li><i class="fa-solid fa-envelope"></i> <a href="mailto:felipescamillo2018@gmail.com">felipescamillo2018@gmail.com</a></li>
+        <li><i class="fa-brands fa-github" aria-hidden="true"></i> <a href="https://github.com/Feimac" target="_blank" rel="noopener"><span class="so-leitor">GitHub: </span>/Feimac</a></li>
+        <li><i class="fa-brands fa-linkedin" aria-hidden="true"></i> <a href="https://www.linkedin.com/in/felipe-snitynski-camillo-07b09a1b1/" target="_blank" rel="noopener"><span class="so-leitor">LinkedIn: </span>/felipe-snitynski-camillo</a></li>
+        <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a href="mailto:felipescamillo2018@gmail.com">felipescamillo2018@gmail.com</a></li>
       </ul>
     </footer>
 

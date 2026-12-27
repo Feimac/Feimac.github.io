@@ -63,3 +63,36 @@ particlesJS("particles-js", {
   },
   "retina_detect": true
 });
+
+// Botão que pausa e retoma o fundo animado. O fundo já começa parado para quem
+// o pausou antes ou pediu menos movimento nas configurações do sistema.
+(() => {
+  const fundo = window.pJSDom[0].pJS;
+  const [pausar, retomar] = document.documentElement.lang.startsWith("en")
+    ? ["Pause animation", "Resume animation"]
+    : ["Pausar animação", "Retomar animação"];
+
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "pausar-fundo";
+  document.querySelector("header").after(botao);
+
+  const animar = (ligado) => {
+    fundo.particles.move.enable = ligado;
+    cancelAnimationFrame(fundo.fn.drawAnimFrame); // evita dois desenhos ao mesmo tempo
+    if (ligado) fundo.fn.vendors.draw();
+    botao.innerHTML = `<i class="fa-solid ${ligado ? "fa-pause" : "fa-play"}" aria-hidden="true"></i><span>${ligado ? pausar : retomar}</span>`;
+  };
+
+  // O navegador pode bloquear o localStorage; sem ele, a escolha só vale para a página atual
+  let escolha = null;
+  try { escolha = localStorage.getItem("fundoAnimado"); } catch {}
+  const menosMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  animar(escolha ? escolha === "sim" : !menosMovimento);
+
+  botao.addEventListener("click", () => {
+    const ligar = !fundo.particles.move.enable;
+    animar(ligar);
+    try { localStorage.setItem("fundoAnimado", ligar ? "sim" : "nao"); } catch {}
+  });
+})();
