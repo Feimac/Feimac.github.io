@@ -235,7 +235,7 @@ section {
 }
 
 .experiencia-detalhes .periodo {
-    color: #666;
+    color: #505050;
     margin: 5px 0 15px 0;
     font-style: italic;
 }
@@ -637,9 +637,10 @@ a.skip-link:focus {
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-top-color 0.3s ease;
 }
 
-/* (#9) Hover/focus UNIFICADO — uma única regra, sem duplicação */
-.carrosel-card:hover,
-.carrosel-card:focus-visible {
+/* (#9) Hover/focus UNIFICADO — uma única regra, sem duplicação.
+   Só nos cards com link: sem link, o card não reage como se abrisse algo */
+a.carrosel-card:hover,
+a.carrosel-card:focus-visible {
     transform: translateY(-8px) scale(1.02);
     box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
     border-top-color: var(--focus);
@@ -647,7 +648,7 @@ a.skip-link:focus {
 }
 
 /* (#8) Foco visível por teclado no próprio card */
-.carrosel-card:focus-visible {
+a.carrosel-card:focus-visible {
     outline: 3px solid var(--focus);
     outline-offset: 3px;
 }
@@ -789,6 +790,15 @@ a.skip-link:focus {
     .carrosel-wrapper { padding: 0; }
 }
 
+/* Em telas muito estreitas ou com zoom de 400%, o card ocupa o track inteiro:
+   sem o fade, que apagaria o fim das linhas */
+@media (max-width: 350px) {
+    .carrosel-track {
+        -webkit-mask-image: none;
+                mask-image: none;
+    }
+}
+
 /* ---------- (#7) PREFERS-REDUCED-MOTION ---------- */
 @media (prefers-reduced-motion: reduce) {
     html {
@@ -803,8 +813,8 @@ a.skip-link:focus {
     .carrosel-track {
         scroll-behavior: auto;
     }
-    .carrosel-card:hover,
-    .carrosel-card:focus-visible {
+    a.carrosel-card:hover,
+    a.carrosel-card:focus-visible {
         transform: none;
     }
 }

@@ -255,13 +255,13 @@
                             </div>
                         </a>
 
-                        <a href="#" class="carrosel-card">
+                        <!-- Sem link enquanto o texto não tiver endereço. Para incluir: trocar este <div> por <a href="..."> e pôr o "Ler artigo", como no cartão anterior -->
+                        <div class="carrosel-card">
                             <div class="card-conteudo">
                                 <h3>Computação, reciclagem de computadores e cooperativismo: Uma proposta de pesquisa fundamentada em Tecnologia Social</h3>
                                 <p>Fundamentado na Tecnologia Social e na Economia Solidária, este projeto propõe mapear, de forma participativa, os processos de recebimento, triagem, classificação, armazenamento e destinação de componentes de computadores em uma cooperativa de Curitiba (PR). Adota-se a pesquisa-ação como abordagem metodológica, articulando observação direta, entrevistas semiestruturadas, análise documental e oficinas de validação.</p>
-                                <span class="ler-mais">Ler artigo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
                             </div>
-                        </a>
+                        </div>
                     </div>
                     
                     <button class="btn-scroll btn-right" aria-label="Rolar para a direita">
@@ -284,7 +284,7 @@
                     <div class="carrosel-track">
                         <a href="https://doi.org/10.1109/INDUSCON66435.2025.11241241" target="_blank" class="carrosel-card">
                             <div class="card-conteudo">
-                                <span style="font-size: 0.8em; color: #666; text-transform: uppercase; letter-spacing: 1px;">Artigo Acadêmico</span>
+                                <span style="font-size: 0.8em; color: #505050; text-transform: uppercase; letter-spacing: 1px;">Artigo Acadêmico</span>
                                 <h3 lang="en">Machine Learning for Forecasting Public Transport Delays: A Case Study for Smart Cities Applications</h3>
                                 <p lang="en">This study explores the application of Machine Learning techniques to predict delays in a public bus system, using the city of Curitiba, Brazil, as a case study. Leveraging historical data on vehicle operations, the research frames the problem as a binary classification task, determining whether a bus is “DELAYED” or “ON TIME” at a specific moment.</p>
                                 <span class="ler-mais">Acessar o Artigo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
@@ -293,7 +293,7 @@
 
                         <a href="https://www.even3.com.br/anais/seisicite2024/968618-identificacao-de-padroes-de-atrasos-no-transporte-publico-de-curitiba" target="_blank" class="carrosel-card">
                             <div class="card-conteudo">
-                                <span style="font-size: 0.8em; color: #666; text-transform: uppercase; letter-spacing: 1px;">Iniciação Científica</span>
+                                <span style="font-size: 0.8em; color: #505050; text-transform: uppercase; letter-spacing: 1px;">Iniciação Científica</span>
                                 <h3>Identificação de Padrões De Atrasos no Transporte Público de Curitiba</h3>
                                 <p>Este estudo identifica padrões de atrasos no transporte público de Curitiba, focando nas linhas do sistema Bus Rapid Transit (BRT). Utilizamos análise de dados para modelagem e identificação de pontos críticos em cinco linhas principais com dados extraídos das APIs da Urbanização de Curitiba S.A. (URBS).</p>
                                 <span class="ler-mais">Acessar artigo <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
@@ -302,7 +302,7 @@
 
                         <a href="https://aisel.aisnet.org/isla2025/22/" target="_blank" class="carrosel-card">
                             <div class="card-conteudo">
-                                <span style="font-size: 0.8em; color: #666; text-transform: uppercase; letter-spacing: 1px;">Artigo Acadêmico</span>
+                                <span style="font-size: 0.8em; color: #505050; text-transform: uppercase; letter-spacing: 1px;">Artigo Acadêmico</span>
                                 <h3>Variação Altimétrica nas Rotas do Transporte Coletivo</h3>
                                 <p lang="en">Efficient vehicle maintenance is vital for mobility, logistics, and construction companies. Although timely maintenance decisions have traditionally relied on data analysis and forecasting, manufacturer services are often costly or require additional infrastructure. We propose a new method to overcome these limitations by leveraging existing route‑planning features to develop a vehicle wear index from GIS data. In this context, this work‑in‑progress addresses the challenge of accurately quantifying elevation variation along Curitiba’s public transport routes.</p>
                                 <span class="ler-mais">Acessar publicação <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
@@ -378,7 +378,7 @@
                 <img src="img/tcc-mapa-desgaste.png" alt="Mapa de Curitiba com as ruas coloridas pelo índice de desgaste, do verde (baixo) ao vermelho (alto), com os valores mais altos concentrados na região central" class="img-projeto" loading="lazy">
                 <p>As ruas que mais desgastam os veículos, em vermelho no mapa, se concentram na região central da cidade.</p>
                 <p>Dados: © colaboradores do OpenStreetMap e IPPUC. Mapa base: © CARTO.</p>
-                <a href="https://github.com/Feimac/TCC-Final" target="_blank" rel="noopener">Ver no GitHub</a>
+                <a href="https://github.com/Feimac/TCC-Final" target="_blank" rel="noopener">Ver no GitHub<span class="so-leitor">: TCC sobre desgaste de veículos nas ruas de Curitiba</span></a>
             </article>
 
             <article class="projeto" aria-labelledby="p-sacrh">
@@ -397,21 +397,21 @@
                 <h3 id="p1">Implementação de um sistema <abbr title="Retrieval-Augmented Generation">RAG</abbr> para pós-graduação da UTFPR</h3>
                 <p>Durante meu estágio na UTFPR tive a oportunidade de trabalhar com os programas de Pós-Graduação, auxiliando nos processos de coleta de dados e organização de informações dentro dos programas. Nesse período, pude notar a dificuldade que discentes e docentes enfrentam na hora de procurar algum regulamento dentre diversos documentos. Por exemplo, um dos programas possui quinze documentos entre regulamentos internos e externos. A partir desse problema, busquei desenvolver um sistema baseado em <abbr title="Large Language Model">LLM</abbr> restrito a documentos do setor para responder dúvidas do corpo acadêmico, visando simplificar o processo de busca de informações dentro dos programas.</p>
                 <img src="img/rag.png" alt="Print da interface do Streamlit mostrando o protótipo do sistema RAG" class="img-projeto">
-                <a href="https://github.com/Feimac/RagSystemPPGTE" target="_blank" rel="noopener">Ver no GitHub</a>
+                <a href="https://github.com/Feimac/RagSystemPPGTE" target="_blank" rel="noopener">Ver no GitHub<span class="so-leitor">: sistema RAG para pós-graduação</span></a>
             </article>
             
             <article class="projeto" aria-labelledby="p2">
                 <h3 id="p2">Estudo de caso: Extração de informações utilizando técnicas de PLN</h3>
                 <p>Durante a implementação do sistema RAG para os programas de pós, surgiu uma grande dificuldade que me instigou a iniciar um projeto de <abbr title="Iniciação Científica">IC</abbr> na área de PLN. O problema foi: como extrair informações de centenas de arquivos com formatos diferentes? A proposta da IC foi buscar formas de extrair informações sobre licitações públicas e estruturá-las em um banco de dados para futuras análises. Como resultado, foi possível extrair e estruturar informações dentro de um banco de dados baseado em grafos, no modelo Objeto-Informação-Pessoa.</p>
                 <img src="img/processamento_linguagem.jpg" alt="Grafo com uma licitação no centro, ligada a nomes, órgãos e termos extraídos do edital" class="img-projeto">
-                <a href="https://github.com/Feimac/extracaoDadosLLM" target="_blank" rel="noopener">Ver no GitHub</a>
+                <a href="https://github.com/Feimac/extracaoDadosLLM" target="_blank" rel="noopener">Ver no GitHub<span class="so-leitor">: extração de informações com PLN</span></a>
             </article>
 
             <article class="projeto" aria-labelledby="p3">
                 <h3 id="p3">Aplicação de Inteligência Computacional no contexto de Smart Cities</h3>
                 <p>Esse projeto surgiu do meu interesse na área do urbanismo, buscando integrar urbanismo e sistemas de informação. Tive a oportunidade de aplicar algoritmos de Machine Learning para a análise de padrões no transporte urbano de Curitiba, visando localizar gargalos e lacunas no sistema. Como resultados, foi possível mapear áreas com mais atrasos na cidade, juntamente com a aplicação de regressão polinomial para prever atrasos com base na relação entre localização e histórico de atrasos.</p>
                 <img src="img/smart_cities.jpg" alt="Felipe apresentando sua pesquisa no SEI/SICITE, ao lado de uma tela com o slide de título" class="img-projeto">
-                <a href="https://github.com/Feimac/IniciacaoCientifica" target="_blank" rel="noopener">Ver no GitHub</a>
+                <a href="https://github.com/Feimac/IniciacaoCientifica" target="_blank" rel="noopener">Ver no GitHub<span class="so-leitor">: Inteligência Computacional em Smart Cities</span></a>
             </article>
 
             <article class="projeto" aria-labelledby="p-prompt">

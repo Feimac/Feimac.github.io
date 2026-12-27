@@ -222,6 +222,7 @@ function dragended(event, d, simulation) {
         }
 
         function rolar(direcao) {
+            dotClicado = -1;
             track.scrollBy({
                 left: direcao * calcularPasso(),
                 behavior: reduzirMovimento ? 'auto' : 'smooth'
@@ -241,6 +242,7 @@ function dragended(event, d, simulation) {
 
         // ---------- Dots de posição (#12) ----------
         let dotsContainer = null;
+        let dotClicado = -1;   // -1 = nenhum
         const cards = track.querySelectorAll('.carrosel-card');
 
         function criarDots() {
@@ -255,10 +257,12 @@ function dragended(event, d, simulation) {
                 dot.type = 'button';
                 dot.setAttribute('aria-label', emIngles ? `Go to item ${i + 1}` : `Ir para o item ${i + 1}`);
                 dot.addEventListener('click', () => {
+                    dotClicado = i;
                     track.scrollTo({
                         left: card.offsetLeft - track.offsetLeft,
                         behavior: reduzirMovimento ? 'auto' : 'smooth'
                     });
+                    atualizarDots();   // se o card já está na tela, não há rolagem para atualizar a marca
                 });
                 dotsContainer.appendChild(dot);
             });
@@ -270,13 +274,17 @@ function dragended(event, d, simulation) {
         function atualizarDots() {
             if (!dotsContainer) return;
             const dots = dotsContainer.querySelectorAll('button');
-            // card "ativo" = o mais próximo do início visível do track
+            // Ponto em que a rolagem para em cada card; nenhum passa do fim dela
+            const fim = track.scrollWidth - track.clientWidth;
+            const paradas = [...cards].map(card => Math.min(card.offsetLeft - track.offsetLeft, fim));
+            // card "ativo" = o da parada mais próxima
             let ativo = 0;
-            let menorDist = Infinity;
-            cards.forEach((card, i) => {
-                const dist = Math.abs(card.offsetLeft - track.offsetLeft - track.scrollLeft);
-                if (dist < menorDist) { menorDist = dist; ativo = i; }
+            paradas.forEach((parada, i) => {
+                if (Math.abs(parada - track.scrollLeft) < Math.abs(paradas[ativo] - track.scrollLeft)) ativo = i;
             });
+            // Em telas largas, os últimos cards param juntos, no fim: vale o último ou o da bolinha clicada
+            if (fim > 0 && paradas[ativo] === fim) ativo = cards.length - 1;
+            if (paradas[dotClicado] === paradas[ativo]) ativo = dotClicado;
             dots.forEach((dot, i) => {
                 dot.setAttribute('aria-current', i === ativo ? 'true' : 'false');
             });
@@ -294,6 +302,10 @@ function dragended(event, d, simulation) {
 
         // ---------- Listeners ----------
         track.addEventListener('scroll', atualizarBotoes, { passive: true });
+        // Se a rolagem parou antes do fim, a bolinha clicada antes não conta mais
+        track.addEventListener('scrollend', () => {
+            if (track.scrollLeft < track.scrollWidth - track.clientWidth - 1) dotClicado = -1;
+        });
         window.addEventListener('resize', atualizarBotoes);
 
         // ---------- Inicialização ----------
