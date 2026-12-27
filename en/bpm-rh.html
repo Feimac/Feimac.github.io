@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Versão em inglês de ../bpm-rh.html: ao mudar uma página, mude também a outra -->
+    <title>BPMS modeling of HR support processes - Felipe Snitynski Camillo</title>
+    <meta name="description" content="How I mapped, redesigned and automated Intertechne's HR support processes on Zeev using BPM, BPMN and DMN." />
+    <link rel="canonical" href="https://feimac.github.io/en/bpm-rh.html" />
+    <!-- Versões da página por idioma (para os buscadores) -->
+    <link rel="alternate" hreflang="pt" href="https://feimac.github.io/bpm-rh.html" />
+    <link rel="alternate" hreflang="en" href="https://feimac.github.io/en/bpm-rh.html" />
+    <!-- Prévia do link no LinkedIn e em outras redes (Open Graph) -->
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Felipe Snitynski Camillo" />
+    <meta property="og:title" content="BPM and Technology: modeling HR support processes" />
+    <meta property="og:description" content="How I mapped, redesigned and automated Intertechne's HR support processes on Zeev using BPM, BPMN and DMN." />
+    <meta property="og:url" content="https://feimac.github.io/en/bpm-rh.html" />
+    <meta property="og:image" content="https://feimac.github.io/img/mapa.png" />
+    <!-- Contagem de acessos (GoatCounter) -->
+    <script data-goatcounter="https://feimac.goatcounter.com/count"
+            async src="//gc.zgo.at/count.js"></script>
+    <!-- Reaproveitamos as folhas de estilo do seu site principal -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* Estilos específicos para a página de leitura */
+        .artigo-leitura {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            margin-top: 20px;
+        }
+        .artigo-leitura h1 {
+            color: var(--link);
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+        }
+        .artigo-leitura h2 {
+            margin-top: 30px;
+            font-size: 1.4em;
+            border-left: 4px solid var(--link);
+            padding-left: 10px;
+            border-bottom: none;
+        }
+        .btn-voltar {
+            display: inline-block;
+            margin-bottom: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Subtítulos (o cabeçalho fixo não cobre o título ao clicar no sumário) */
+        .artigo-leitura h2,
+        .artigo-leitura h3,
+        .artigo-leitura h4 {
+            scroll-margin-top: 90px;
+        }
+        .artigo-leitura h3 {
+            margin-top: 28px;
+            font-size: 1.2em;
+        }
+        .artigo-leitura h4 {
+            margin-top: 24px;
+            font-size: 1.05em;
+            color: var(--link);
+        }
+
+        /* Ficha do projeto e sumário */
+        .ficha-projeto {
+            background-color: var(--bg);
+            border-left: 4px solid var(--link);
+            border-radius: 8px;
+            padding: 16px 20px;
+            margin: 20px 0;
+        }
+        .ficha-projeto p {
+            margin: 0 0 8px;
+        }
+        .ficha-projeto ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .ficha-projeto li {
+            margin-bottom: 6px;
+        }
+        .sumario {
+            background-color: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+        }
+        .sumario summary {
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.05em;
+        }
+        .sumario ol {
+            list-style: none;
+            margin: 10px 0 0;
+            padding: 0;
+            columns: 2;
+            column-gap: 24px;
+        }
+        .sumario li {
+            break-inside: avoid;
+        }
+        .sumario ol ol {
+            columns: auto;
+            margin: 2px 0 6px;
+        }
+        .sumario a {
+            display: block;
+            padding: 5px 10px;
+            border-radius: 6px;
+            color: var(--muted);
+            font-weight: bold;
+            text-decoration: none;
+        }
+        .sumario ol ol a {
+            padding-left: 26px;
+            font-weight: normal;
+        }
+        .sumario a:visited {
+            color: var(--muted);
+        }
+        .sumario a:hover {
+            outline: none;
+            background-color: #e0e0e0;
+            color: var(--muted);
+        }
+        /* seção que está sendo lida: mesmo destaque do menu do portfólio */
+        .sumario a.active-link,
+        .sumario a.active-link:visited {
+            background-color: var(--link);
+            color: #fff;
+        }
+
+        /* Tabelas */
+        .tabela-rolagem {
+            overflow-x: auto;
+            margin: 20px 0 10px;
+        }
+        .tabela-rolagem:focus-visible {
+            outline: 3px solid var(--focus);
+            outline-offset: 2px;
+        }
+        .artigo-leitura table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95em;
+        }
+        .artigo-leitura caption {
+            caption-side: top;
+            text-align: left;
+            font-weight: bold;
+            padding-bottom: 8px;
+        }
+        .artigo-leitura th,
+        .artigo-leitura td {
+            border: 1px solid var(--border);
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .artigo-leitura thead th {
+            background-color: var(--bg);
+        }
+        .tabela-processos table {
+            min-width: 720px;
+        }
+        .tabela-processos tbody th {
+            background-color: #fafafa;
+        }
+
+        /* Figuras, notas e campos a preencher */
+        .artigo-leitura figure {
+            margin: 25px 0;
+        }
+        .artigo-leitura figcaption {
+            font-size: 0.9em;
+            color: #555;
+            text-align: center;
+        }
+        .artigo-leitura .nota {
+            font-size: 0.9em;
+            color: #555;
+        }
+        mark.preencher {
+            background-color: #ffe0b2;
+            color: var(--text);
+            padding: 0 3px;
+        }
+
+        @media (max-width: 768px) {
+            /* esta página não tem o botão de menu: mantém o link de volta visível */
+            nav ul {
+                display: flex;
+                position: static;
+                background: none;
+                box-shadow: none;
+                padding: 15px 0;
+            }
+        }
+        @media (max-width: 600px) {
+            .artigo-leitura {
+                padding: 20px;
+            }
+            .sumario ol {
+                columns: auto;
+            }
+        }
+        @media (min-width: 1480px) {
+            /* em telas largas o sumário fica fixo ao lado do artigo */
+            .sumario {
+                position: fixed;
+                top: 100px;
+                left: calc(50% - 450px - 264px);
+                width: 240px;
+                max-height: calc(100vh - 130px);
+                overflow-y: auto;
+                margin: 0;
+                border: none;
+                box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+                z-index: 10;
+            }
+            .sumario ol {
+                columns: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="particles-js"></div>
+
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Back to Portfolio</a></li>
+            </ul>
+            <a href="../bpm-rh.html" class="idioma" lang="pt-BR" hreflang="pt-BR"><i class="fa-solid fa-globe" aria-hidden="true"></i> Português</a>
+        </nav>
+    </header>
+
+    <main id="conteudo">
+        <section class="artigo-leitura">
+            <a href="index.html#artigos-pessoais" class="btn-voltar"><i class="fa-solid fa-arrow-left"></i> Back</a>
+
+            <h1 id="digitalizacao-dos-processos-de-suporte-do-rh-desafios-e-perspectivas-com-bpm">BPM and Technology: Challenges and Prospects in Modeling HR Support Processes</h1>
+            <div class="ficha-projeto">
+            <p><strong>Project overview</strong></p>
+            <ul>
+            <li><strong>Context:</strong> Modeling and technological implementation of the HR support processes at Intertechne, an engineering consulting company.</li>
+            <li><strong>My role:</strong> I led the AS-IS mapping, the TO-BE modeling in BPMN and the development of the automations: the request map, with a manual and flowcharts built into the form, the automatic validation of rules modeled in DMN, and automatic emails.</li>
+            <li><strong>Period:</strong> July 1, 2026 to October 3, 2026</li>
+            <li><strong>Tools:</strong> BPMN and Decision Model and Notation (bpmn.io), Zeev and SVG</li>
+            <li><strong>Deliverable:</strong> 26 processes mapped, redesigned and implemented on Zeev (a BPMS process platform), organized into six areas, with a request map and custom automations; launch on October 5, 2026</li>
+            </ul>
+            </div>
+            <details class="sumario" open>
+            <summary>Contents</summary>
+            <nav aria-label="Article contents">
+            <ol>
+            <li><a href="#resumo">Abstract</a></li>
+            <li><a href="#introducao">Introduction</a></li>
+            <li><a href="#metodologia">Methodology</a></li>
+            <li><a href="#resultados">Results</a><ol><li><a href="#escopo-e-organizacao-por-areas">Scope and organization by area</a></li><li><a href="#padrao-comum-dos-fluxos">Common workflow pattern</a></li><li><a href="#automacoes-implementadas">Implemented automations</a></li><li><a href="#casos-em-destaque">Featured cases</a></li></ol></li>
+            <li><a href="#perspectivas-futuras">Future work</a></li>
+            <li><a href="#limitacoes">Limitations</a></li>
+            <li><a href="#conclusao">Conclusion</a></li>
+            <li><a href="#referencias">References</a></li>
+            </ol>
+            </nav>
+            </details>
+            <h2 id="resumo">Abstract</h2>
+            <p>This article presents the mapping, redesign and re-digitization of the support processes of the HR employee service desk (SACRH, from the Portuguese <em lang="pt-BR">Serviço de Atendimento ao Colaborador do RH</em>) at Intertechne, carried out between July and October 2026. The project followed the BPM (Business Process Management) lifecycle: the processes were modeled in BPMN (Business Process Model and Notation) and implemented on Zeev, a BPMS (Business Process Management System) platform. The result is a catalog of 26 request types, handled by three HR departments: Personnel Administration, Occupational Health and Safety, and Human and Organizational Development. For the first time, the request types are organized into six areas, which brought order to the opening of tickets. The implementation included a set of automations: an interactive request map, which works as a manual inside the form and displays the process flowcharts, the automatic validation of rules modeled in DMN (Decision Model and Notation), automatic emails and the automatic calculation of fields. In the three most complex cases (supply of personal protective equipment (PPE), Training and Opportunity Mapping), .docx forms, manual control spreadsheets and email exchanges gave way to a single, traceable record on Zeev. PPE, Uniforms and Ergonomic Materials now share a single materials request workflow, which allows partial delivery by item. The article also links each request type to the primary processes it affects, above all engineering design and the mobilization of teams to construction sites. These impacts are expected ones: they were identified with the departments during the project and start to be measured at launch, through the proposed indicators.</p>
+            <h2 id="introducao">Introduction</h2>
+            <p>At an engineering company, nobody can legally enter a construction site without personal protective equipment (PPE) and the mandatory training, such as the training for work at heights (NR35, a Brazilian safety regulation). The processes that ensure this deliver nothing directly to the client, but when they fail, the team is not mobilized and the project falls behind. This article starts from that observation: HR support processes, although invisible to the client, determine whether the processes that deliver value to the client can be carried out.</p>
+            <p>The BPM CBOK guide classifies an organization's processes into three types (ABPMP, 2013):</p>
+            <ul>
+            <li><strong>Primary:</strong> end-to-end processes that cut across several departments and deliver value directly to the client. They are the core of what the organization does to fulfill its mission.</li>
+            <li><strong>Support:</strong> these sustain the primary processes, usually by managing the resources and infrastructure they depend on. They do not deliver value directly to the client, but that does not make them secondary: when they fail, they compromise the execution of the primary processes.</li>
+            <li><strong>Management:</strong> these measure, monitor and control the organization's activities, so that the other processes meet their goals.</li>
+            </ul>
+            <p>In construction management and planning, HR support processes directly affect the company's goals, and not only in the field. If requesting an ergonomic item is slow and bureaucratic because of rework, employees will tend to stop asking, which can increase injuries in the office and, ultimately, lead to medical leave. And all rework takes up the requester's time.</p>
+            <p>Besides its type, the path each process takes also matters. In an organization structured by function (Figure 1), an end-to-end process crosses several silos, and each handoff — the transfer of responsibility from one department to another — is a point where work can wait, get lost or come back.</p>
+            <figure>
+            <img src="../img/silos.png" alt="Functional view of an organization structured in silos, with the handoffs between departments (labels in Portuguese)" class="img-projeto" loading="lazy">
+            <figcaption>Figure 1 – Functional view of the organization and handoffs between departments (labels in Portuguese). Source: CBOK.</figcaption>
+            </figure>
+            <p>Keeping track of dozens of end-to-end processes, which change continuously along with the organization, requires an overall view that emails and spreadsheets do not offer. Digitizing them on a process management platform (BPMS) provides that view: each request now has an owner, a stage and a history, and the data generated makes it possible to measure and improve. But automating requires standardizing, and not every process can be standardized: some activities add value precisely because they are handled case by case, such as a doctor treating a patient.</p>
+            <p>At Intertechne, employees' requests to HR are handled by the HR employee service desk (SACRH), under the responsibility of three departments, referred to here by their Portuguese acronyms: Personnel Administration (DP), Occupational Health and Safety (SST) and Human and Organizational Development (DHO). This article describes the mapping, redesign and BPMS implementation of these processes following the BPM lifecycle, with modeling in BPMN and implementation on Zeev, presents the automations developed to support the new workflows, and discusses the expected impacts on the company's core activities.</p>
+            <h2 id="metodologia">Methodology</h2>
+            <p>The project followed the five phases of the BPM lifecycle (Figure 2).</p>
+            <figure>
+            <img src="../img/ciclo-vida.png" alt="BPM lifecycle in five phases: alignment with strategy and goals, architecture changes, develop initiatives, implement changes and measure success (labels in Portuguese)" class="img-projeto" loading="lazy">
+            <figcaption>Figure 2 – BPM lifecycle (labels in Portuguese). Source: CBOK.</figcaption>
+            </figure>
+            <ol>
+            <li><strong>Alignment with strategy and goals.</strong> In meetings with DP, SST and DHO, the processes handled by SACRH were identified. A tracking spreadsheet recorded, for each process, the department and the person responsible, the decision on whether or not to migrate it to Zeev, the implementation status, the field mapping and the testing stage. Processes considered not eligible for migration were left out of scope.</li>
+            <li><strong>Architecture changes.</strong> The selected processes were mapped in their current state (AS-IS) in BPMN (OMG, 2011), using the bpmn.io tool, identifying actors, activities, decision points, handoffs and rework. This picture of the current architecture is the starting point for the changes.</li>
+            <li><strong>Development of initiatives.</strong> Based on the AS-IS, the future processes (TO-BE) were modeled: redefined workflows, standardized steps, elimination of activities with no added value and explicit business rules, modeled in DMN (Decision Model and Notation), OMG's notation for decisions (OMG, 2024). The request types were also organized into six areas.</li>
+            <li><strong>Implementation of changes.</strong> The TO-BE processes were implemented on Zeev, with forms, validation rules, automations (described in Implemented automations) and integrations with corporate databases to pull in information on employees, teams, projects and so on. Each process was tested with the department responsible before being released.</li>
+            <li><strong>Measurement of success.</strong> Indicators were defined to monitor the processes after rollout, presented in the featured cases and in Future work.</li>
+            </ol>
+            <p>To relate the support processes to the company's core activities, three of its primary processes were considered:</p>
+            <ul>
+            <li><strong>P1</strong> – Engineering design</li>
+            <li><strong>P2</strong> – Mobilization of teams to construction sites and clients</li>
+            <li><strong>P3</strong> – Contract management and billing</li>
+            </ul>
+            <p>The impacts of each support process on P1, P2 and P3 were identified in the mapping meetings, in the testing sessions and from what the departments reported. Because measurement only starts at launch, these impacts are <strong>expected</strong>, not measured. When the link to the primary processes is indirect (through retention, satisfaction or legal compliance), it is indicated as such.</p>
+            <h2 id="resultados">Results</h2>
+            <h3 id="escopo-e-organizacao-por-areas">Scope and organization by area</h3>
+            <p>Before the project, the types of request to HR were not grouped by area. The new SACRH brings together 26 request types in six areas: Contract Changes (4), Benefits (5), Documents (5), People Management (3), Pay and Working Hours (3) and Health and Safety (SST) (6), which brought order to the opening of tickets: employees start from the area that matches their need and see the types linked to it (Table 1). All of them went through the BPM lifecycle and were implemented on Zeev. Fifteen directly affect at least one primary process, above all engineering design (P1) and the mobilization of teams (P2); the other eleven have an indirect effect.</p>
+            <div class="tabela-rolagem tabela-processos" role="region" aria-label="Table 1 – SACRH request types, by area, and expected impacts on the primary processes" tabindex="0">
+            <table>
+            <caption>Table 1 – SACRH request types, by area, and expected impacts on the primary processes</caption>
+            <thead>
+            <tr><th scope="col">No.</th><th scope="col">Area</th><th scope="col">Request type</th><th scope="col">Primary</th><th scope="col">Expected impact</th></tr>
+            </thead>
+            <tbody>
+            <tr><td>1</td><th scope="rowgroup" rowspan="4">Contract Changes</th><td>Change of Internship Type</td><td>Indirect</td><td>Formalizes the switch between mandatory and non-mandatory internships and keeps the contract in line with the degree program's requirements.</td></tr>
+            <tr><td>2</td><td>Internship Certificate</td><td>Indirect</td><td>Gives interns the proof required by their educational institution and keeps the internship in good standing.</td></tr>
+            <tr><td>3</td><td>Change of Internship Hours</td><td>Indirect</td><td>Formalizes the adjustment of interns' working hours to the demands of their studies and makes the support given to the teams predictable.</td></tr>
+            <tr><td>4</td><td>Internship Stipend Adjustment</td><td>Indirect</td><td>Organizes the periodic reviews of the stipend and helps retain interns.</td></tr>
+            </tbody>
+            <tbody>
+            <tr><td>5</td><th scope="rowgroup" rowspan="5">Benefits</th><td>Miscellaneous Benefits</td><td>Indirect</td><td>Handles benefit changes in a single channel, with an effect on employee satisfaction and retention.</td></tr>
+            <tr><td>6</td><td>Agreements and Partnerships</td><td>Indirect</td><td>Increases employee satisfaction and strengthens the retention of technical talent.</td></tr>
+            <tr><td>7</td><td>ID Badge</td><td><abbr title="Engineering design">P1</abbr></td><td>Quickly replaces the identification and access badge, so that losing or changing it does not interrupt project work.</td></tr>
+            <tr><td>8</td><td>Day Off</td><td><abbr title="Engineering design">P1</abbr></td><td>Organizes days off in advance, without compromising schedules and deliverables.</td></tr>
+            <tr><td>9</td><td>Vacation</td><td><abbr title="Engineering design">P1</abbr></td><td>Makes it possible to plan vacations and interns' leave and to reassign teams without affecting project deadlines.</td></tr>
+            </tbody>
+            <tbody>
+            <tr><td>10</td><th scope="rowgroup" rowspan="5">Documents</th><td>Submit a Medical Certificate</td><td><abbr title="Engineering design">P1</abbr></td><td>Records absences quickly, which helps plan the allocation of teams to projects.</td></tr>
+            <tr><td>11</td><td>Labor Documentation for Clients</td><td><abbr title="Contract management and billing">P3</abbr></td><td>Meets clients' contractual requirements, a condition for keeping contracts and receiving progress payments.</td></tr>
+            <tr><td>12</td><td>SAP Supplier Registration</td><td><abbr title="Engineering design">P1</abbr></td><td>Speeds up reimbursements, advances and expense payments for those working on projects.</td></tr>
+            <tr><td>13</td><td>Issuing of Statements</td><td><abbr title="Engineering design">P1</abbr></td><td>Provides the documents required by clients and government agencies without delaying project work.</td></tr>
+            <tr><td>14</td><td>PPP</td><td>Indirect</td><td>Keeps technical activities compliant with social security rules and reduces labor liabilities.</td></tr>
+            </tbody>
+            <tbody>
+            <tr><td>15</td><th scope="rowgroup" rowspan="3">People Management</th><td>Opportunity Mapping</td><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Anticipates staffing needs for upcoming construction sites and projects and reduces the time needed to put teams together.</td></tr>
+            <tr><td>16</td><td>Hiring of Interns as Employees</td><td>Indirect</td><td>Turns interns into permanent (CLT) employees and keeps professionals already trained at the company on its projects.</td></tr>
+            <tr><td>17</td><td>CLT Pay Adjustment</td><td>Indirect</td><td>Makes pay decisions faster and traceable and helps retain key project professionals.</td></tr>
+            </tbody>
+            <tbody>
+            <tr><td>18</td><th scope="rowgroup" rowspan="3">Pay and Working Hours</th><td>PPR</td><td>Indirect</td><td>Links the company's results to the engagement of the teams that carry out the projects.</td></tr>
+            <tr><td>19</td><td>Payroll Issues</td><td>Indirect</td><td>Corrects payroll discrepancies and ensures correct pay, reducing rework and interruptions for productive teams.</td></tr>
+            <tr><td>20</td><td>Time Clock Issues</td><td><abbr title="Engineering design">P1</abbr>, <abbr title="Contract management and billing">P3</abbr></td><td>Ensures reliable records of working hours, the basis for charging hours to projects and billing.</td></tr>
+            </tbody>
+            <tbody>
+            <tr><td>21</td><th scope="rowgroup" rowspan="6">Health and Safety (SST)</th><td>Report an Accident or Incident</td><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Ensures an immediate response and legal record, which reduces stoppages and risks on construction sites and in the field.</td></tr>
+            <tr><td>22</td><td>Preparation of Legally Required Programs (PGR/PCMSO)</td><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Maintains the legal compliance required to work on construction sites and serve clients.</td></tr>
+            <tr><td>23</td><td>Mandatory Training</td><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Ensures the legal (for example, NR35) and technical qualifications required for mobilization and field work.</td></tr>
+            <tr><td>24</td><td>PPE</td><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Ensures the protection of field teams, a condition for mobilizing them and carrying out work on site.</td></tr>
+            <tr><td>25</td><td>Ergonomic Materials</td><td><abbr title="Engineering design">P1</abbr></td><td>Improves working conditions for designers and office staff, with an effect on productivity and on reducing medical leave.</td></tr>
+            <tr><td>26</td><td>Uniforms</td><td><abbr title="Mobilization of teams to construction sites and clients">P2</abbr></td><td>Standardizes and identifies teams on construction sites and at clients, meeting contractual and safety requirements.</td></tr>
+            </tbody>
+            </table>
+            </div>
+            <p class="nota"><em>Note: PPE, Uniforms and Ergonomic Materials share a single materials request workflow on Zeev; Vacation includes interns' leave; Miscellaneous Benefits brings together eight benefits as options of a single type, from the transportation allowance to the health plan. Portuguese acronyms: PGR – Risk Management Program; PCMSO – Occupational Health Medical Control Program; PPP – Social Security Occupational Profile; PPR – Results Sharing Program; CLT – Brazil's labor code, which governs permanent employment.</em></p>
+            <p class="nota"><em>Source: prepared by the author (2026).</em></p>
+            <h3 id="padrao-comum-dos-fluxos">Common workflow pattern</h3>
+            <p>Although each process has its own particularities, the modeled workflows follow the same structure:</p>
+            <ol>
+            <li>the requester fills in the information on Zeev;</li>
+            <li>one or more approvers review the request: the manager, the department responsible or, in cases such as pay adjustments, bodies such as the executive board and a committee;</li>
+            <li>each approver can approve the request, reject it or return it to the requester for correction;</li>
+            <li>the process ends with the request being fulfilled or with a justified rejection.</li>
+            </ol>
+            <p>This common structure tends to shorten the learning curve for those opening tickets and makes the workflows easier to maintain on the platform. PPE and Training also shared the same starting point: the request came with a .docx form filled in manually and, once the request had been handled, the data was transcribed into a control spreadsheet. This led to rework, a risk of transcription errors and difficulty in looking up each employee's history. In the digital workflows, the data is recorded only once, on Zeev.</p>
+            <h3 id="automacoes-implementadas">Implemented automations</h3>
+            <p>Besides the workflows, the implementation included automations that guide employees when opening a ticket, check the information submitted and communicate process events without manual work.</p>
+            <h4 id="mapa-de-solicitacoes-o-manual-dentro-do-formulario">Request map: the manual inside the form</h4>
+            <p>With 26 request types, choosing the right ticket is no longer trivial. To guide employees, the SACRH form gained an interactive request map, displayed above the fields with the prompt "Not sure which one to open? Click the items on the map". The map works as a manual built into the system:</p>
+            <ul>
+            <li><strong>Navigation by levels.</strong> Employees go through area → type → options, across the six SACRH areas. With each click, the map fills in the corresponding form fields by itself and triggers the change events, so that the Zeev rules linked to those fields respond.</li>
+            <li><strong>Guidance before opening.</strong> Each type shows a description of the process, a notice with the main rules, the turnaround time and tags with the profiles that can open it (CLT employee, intern, apprentice, contractor or manager); requests from other profiles are canceled.</li>
+            <li><strong>Flowcharts.</strong> Five flowcharts, covering seven request types (Vacation and Interns' Leave; SST materials, that is, PPE, ergonomic items and uniforms; Change of Internship Hours; ID Badge; and CLT Pay Adjustment), show the steps colored by actor: requester, manager, DP, SST, system and approval bodies such as the executive board and the committee. The flows are declared as data (steps, actors and connections) and drawn by the script itself in SVG, with right-angled connections, dashed return lines and labels; adding or changing a flow requires no drawing tool.</li>
+            <li><strong>Guided tutorial.</strong> When the form opens, a five-step tutorial highlights each part of the map. It can be navigated with the keyboard and reopened with the "How to use" button.</li>
+            <li><strong>Robustness and accessibility.</strong> The map items can be activated with the keyboard. The script waits for Zeev to build the form before inserting itself and keeps working when the browser blocks local storage.</li>
+            </ul>
+            <figure>
+            <img src="../img/mapa.png" alt="Request map in the SACRH form (interface in Portuguese)" class="img-projeto" loading="lazy">
+            <figcaption>Figure 3 – Request map built into the SACRH form (interface in Portuguese). Source: prepared by the author (2026).</figcaption>
+            </figure>
+            <p>The launch was accompanied by support material for employees, which explains how to access SACRH and use the map. In addition, to guide the process on the platform, I developed, alongside the request map, the process flowchart, which is built into the start of the process, as shown in Figure 4.</p>
+            <figure>
+            <img src="../img/fluxograma.png" alt="SST materials flowchart, open (interface in Portuguese)" class="img-projeto" loading="lazy">
+            <figcaption>Figure 4 – Flowchart built into the SACRH form, with the SST materials flowchart open (interface in Portuguese). Source: prepared by the author (2026).</figcaption>
+            </figure>
+            <figure>
+            <img src="../img/bpmn-epi.png" alt="BPMN diagram of SST materials (labels in Portuguese)" class="img-projeto" loading="lazy">
+            <figcaption>Figure 5 – BPMN of the PPE process on Zeev (labels in Portuguese). Source: prepared by the author (2026).</figcaption>
+            </figure>
+            <h4 id="regras-calculos-e-e-mails-automaticos">Automatic rules, calculations and emails</h4>
+            <p><strong>Automatic rule validation.</strong> The decision rules of the processes were modeled in DMN and are now applied automatically, based on the form data. Some of the workflow decisions are made by the system itself: whether the request is for ergonomic material or was opened by a manager (cases that do not need the manager's approval), whether a change in internship hours alters the total number of hours (which requires a contract amendment) and whether the pay adjustment involves a change of position (which may require a new occupational health certificate, known as ASO). The rules for benefits are also checked automatically. For Day Off, for example, the conditions of the benefit (a day off in the employee's birthday month, requested at least five days in advance) are checked by the form, and no longer by HR after submission.</p>
+            <p><strong>Automatic calculations.</strong> Fields that depend on others are now calculated by the form. In vacation requests, the number of days is obtained from the start and end dates, and the field is locked for editing, which avoids counting errors.</p>
+            <p><strong>Automatic emails.</strong> The workflow sends emails automatically in two situations: access details for online training, such as login and platform, reach the employee without being sent manually; and those involved are notified whenever a request depends on an action from them, such as an approval or a correction.</p>
+            <figure>
+            <img src="../img/bpmn-treinamentos.png" alt="BPMN diagram of Training (labels in Portuguese)" class="img-projeto" loading="lazy">
+            <figcaption>Figure 6 – BPMN of the Training process on Zeev, with the automatic emails sent to the requester and the manager (labels in Portuguese). Source: prepared by the author (2026).</figcaption>
+            </figure>
+            <h3 id="casos-em-destaque">Featured cases</h3>
+            <p>Three processes stood out for the complexity of their mapping and modeling. Two belong to SST: PPE and Training, which reflect the characteristics of the department: many actors, approvals at more than one stage, several possible outcomes and, in the case of PPE, dependence on stock. The third, DHO's Opportunity Mapping, stood out for a different reason: there was no standardized workflow to map. All three are directly linked to the mobilization of teams (P2).</p>
+            <h4 id="epi-e-o-fluxo-unico-de-materiais">PPE and the single materials workflow</h4>
+            <p><strong>Why it matters.</strong> PPE is a legal requirement for being on a construction site and, depending on the accident, it can save lives. For this reason, the process was prioritized for its direct link to the mobilization of teams (P2). Three goals were defined with SST: to reduce the time between request and delivery, to ensure the traceability of the items delivered and to reduce rework in handling requests.</p>
+            <p><strong>Challenge.</strong> A single request can include items that are in stock and items that are not, and each type of material has its own approval rules: from the manager's sign-off to the medical report required for ergonomic chairs and mice. The mapping also showed that PPE, Uniforms and Ergonomic Materials, treated as separate processes, repeated the same steps of review, stock check and delivery.</p>
+            <p><strong>Solution.</strong> The TO-BE merged the three into a single materials request workflow, whose flowchart appears in Figure 4. The system itself does the triage: requests for ergonomic material and requests opened by managers go straight to SST; the others first go through the manager, who can approve them, reject them or return them for correction. At SST, the workflow splits into two parallel branches. In the stock branch, available items go to delivery and missing ones go to purchasing. In the ergonomic branch, requests for a chair or mouse require a medical report, reviewed by SST before the purchase. Delivery can be partial: as long as there are items being purchased, the request goes back to waiting for them until the material arrives and is delivered.</p>
+            <p>On Zeev, the form uses a multivalued table in which each row is an item, with its own delivery status. JavaScript rules prevent rows already marked as "Delivered" from being edited and block the addition and deletion of rows while the request is being handled, which preserves the integrity of the record. Table 2 summarizes the changes.</p>
+            <div class="tabela-rolagem" role="region" aria-label="Table 2 – PPE: before and after" tabindex="0">
+            <table>
+            <caption>Table 2 – PPE: before and after</caption>
+            <thead>
+            <tr>
+            <th scope="col">Aspect</th>
+            <th scope="col">Before (AS-IS)</th>
+            <th scope="col">After (TO-BE on Zeev)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Recording the request</td>
+            <td>Ticket with name, date and description of the items, plus a .docx form filled in manually</td>
+            <td>Form on Zeev, with one item per row</td>
+            </tr>
+            <tr>
+            <td>Tracking deliveries</td>
+            <td>Manual transcription into a control spreadsheet</td>
+            <td>Delivery status per item, recorded only once</td>
+            </tr>
+            <tr>
+            <td>History</td>
+            <td>Hard to look up by employee</td>
+            <td>History of each delivery, with date and person responsible</td>
+            </tr>
+            <tr>
+            <td>PPE, Uniforms and Ergonomic Materials</td>
+            <td>Separate processes, with similar steps</td>
+            <td>A single materials request workflow</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><strong>Proposed indicators:</strong> average time between request and delivery; percentage of requests fulfilled from available stock; waiting time for items that depend on purchasing.</p>
+            <h4 id="treinamentos">Training</h4>
+            <p><strong>Why it matters.</strong> Mandatory training is also a requirement for being on a construction site, which links the process directly to the mobilization of teams (P2). The goals defined with SST were to reduce the time between requesting and completing the training, to ensure the traceability of training and certificates and to reduce rework in handling requests.</p>
+            <p><strong>Challenge.</strong> The request does not end with approval: each training course has its own dates, format and location, and the process can only be closed when the employee proves completion. In the current state, there was no structured mechanism to keep track of deadlines, format and proof of completion after the request.</p>
+            <p><strong>Solution.</strong> The TO-BE provides for approval by the cost center manager and for the details of each course to be sent to the employee automatically by email: start date, deadline and location (login and platform), if it is online; address and time, if it is in person. On Zeev, a multivalued table records each course with its dates, format, location and completion status. At the end, the employee attaches the certificates and SST validates them; if a certificate is refused or a course is still pending, the request goes back to the employee, and the cycle repeats until all of them have been completed and proven. Table 3 summarizes the changes.</p>
+            <div class="tabela-rolagem" role="region" aria-label="Table 3 – Training: before and after" tabindex="0">
+            <table>
+            <caption>Table 3 – Training: before and after</caption>
+            <thead>
+            <tr>
+            <th scope="col">Aspect</th>
+            <th scope="col">Before (AS-IS)</th>
+            <th scope="col">After (TO-BE on Zeev)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Recording the request</td>
+            <td>Ticket with the description of the training, plus a .docx form filled in manually</td>
+            <td>Form on Zeev, with one course per row</td>
+            </tr>
+            <tr>
+            <td>Control</td>
+            <td>Manual transcription into a control spreadsheet</td>
+            <td>Single record, with history by employee</td>
+            </tr>
+            <tr>
+            <td>Follow-up</td>
+            <td>No structured mechanism for deadlines and format</td>
+            <td>Start date, deadline, format and location sent to the employee by automatic email</td>
+            </tr>
+            <tr>
+            <td>Completion</td>
+            <td>No structured proof</td>
+            <td>Certificates attached to the workflow and validated by SST</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><strong>Proposed indicators:</strong> average time between requesting and completing the training; percentage of courses completed by the deadline; average time taken by SST to validate certificates.</p>
+            <h4 id="mapeamento-de-oportunidades">Opportunity Mapping</h4>
+            <p><strong>Why it matters.</strong> Planning teams for future construction sites and projects is a recurring need. For this reason, the process was prioritized for its direct link to the mobilization of teams (P2) and to the planning of operational capacity. Together with the directors and the managers of the technical departments, the following goals were defined: to anticipate labor demand, identify professionals with potential for future mobilizations, reduce the time needed to put teams together and allocate resources more accurately.</p>
+            <p><strong>Challenge.</strong> Unlike in the other cases, there was no standardized workflow to map. Managers recorded future needs in a decentralized way, by email, spreadsheets or messages, and the information on roles, mobilization period and desired profiles was scattered across several documents. This made it hard to consolidate the demand, led to rework and increased the risk of delays in mobilization.</p>
+            <p><strong>Solution.</strong> The TO-BE asks the manager for the planned construction site or project, the estimated start date, the roles needed, the number of professionals and the technical requirements. DHO validates the information and identifies internal and external profiles for the positions, considering experience, availability, qualifications and any training or development needs. In SACRH, this type is exclusive to managers (requests opened by other profiles are canceled) and has a turnaround time of up to 15 business days. A structured form centralizes these needs in a single workflow, in which opportunities can be consulted, tracked and updated. Table 4 summarizes the changes.</p>
+            <div class="tabela-rolagem" role="region" aria-label="Table 4 – Opportunity Mapping: before and after" tabindex="0">
+            <table>
+            <caption>Table 4 – Opportunity Mapping: before and after</caption>
+            <thead>
+            <tr>
+            <th scope="col">Aspect</th>
+            <th scope="col">Before (AS-IS)</th>
+            <th scope="col">After (TO-BE on Zeev)</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+            <td>Channel</td>
+            <td>Email, spreadsheets and messages, with no standard</td>
+            <td>Single form on Zeev</td>
+            </tr>
+            <tr>
+            <td>Information</td>
+            <td>Roles, period and profiles scattered across several documents</td>
+            <td>Construction site, estimated date, roles, headcount and requirements in a structured record</td>
+            </tr>
+            <tr>
+            <td>View of future demand</td>
+            <td>Hard to consolidate</td>
+            <td>Lookup, tracking and updates in a single place</td>
+            </tr>
+            <tr>
+            <td>Decision history</td>
+            <td>Scattered across emails and spreadsheets</td>
+            <td>Recorded in the workflow itself</td>
+            </tr>
+            </tbody>
+            </table>
+            </div>
+            <p><strong>Proposed indicators:</strong> number of opportunities mapped per period; percentage of positions filled with previously identified professionals; average time to define the mobilization teams; percentage of needs met without emergency hiring.</p>
+            <h2 id="perspectivas-futuras">Future work</h2>
+            <p>The launch of SACRH on Zeev, on October 5, 2026, begins the fifth phase of the BPM lifecycle: measuring success. Besides the indicators for each case, the proposal is to track, for all processes:</p>
+            <ul>
+            <li>average turnaround time;</li>
+            <li>rework rate (requests returned for correction);</li>
+            <li>percentage of tickets canceled or returned because they were opened under the wrong type or profile, which shows the effect of the request map and of the organization by area;</li>
+            <li>volume of tickets by area and by request type;</li>
+            <li>percentage of tickets handled on time;</li>
+            <li>requester satisfaction, measured by a short survey once the request has been handled.</li>
+            </ul>
+            <p>This data can be extracted through the Zeev API and consolidated in monitoring dashboards, supporting the continuous improvement of the processes. As next steps, the proposal is to:</p>
+            <ol>
+            <li>establish a baseline from the old control spreadsheets, to compare the indicators before and after rollout;</li>
+            <li>verify, with real data, the expected impacts presented in Table 1;</li>
+            <li>extend the approach to other support processes in the company.</li>
+            </ol>
+            <h2 id="limitacoes">Limitations</h2>
+            <p>The impacts on the primary processes are expected ones: they were identified with the departments during the project and have not been measured yet. The link between each request type and P1, P2 and P3 (Table 1) is a qualitative classification, which the indicators should confirm. In addition, the study deals with a single organization, which limits the generalization of the results.</p>
+            <h2 id="conclusao">Conclusion</h2>
+            <p>The project took the 26 SACRH request types through the first four phases of the BPM lifecycle, from the initial survey with the departments to the implementation on Zeev, organized the catalog into six areas and defined the indicators for the fifth phase, measurement. In the three cases described in detail, .docx forms, manual control spreadsheets and email exchanges gave way to a single, traceable record. On top of the workflows, a layer of automation (the request map, the rule validation, the calculations and the automatic emails) guides employees and checks the information as soon as the ticket is opened.</p>
+            <p>The project leaves three lessons. Requests with several items, such as materials and training, call for a status per item, so that one pending item does not block the rest. A common structure across the workflows simplifies the work of those who use the platform and those who maintain it. And guiding employees when they open a request tends to cost less than correcting the request afterwards.</p>
+            <p>Finally, the cases illustrate the premise this article started from: support processes do not deliver value directly to the client, but when they fail, they hold up the processes that do.</p>
+            <h2 id="referencias">References</h2>
+            <p>ABPMP – ASSOCIATION OF BUSINESS PROCESS MANAGEMENT PROFESSIONALS. <strong>BPM CBOK</strong>: <span lang="pt-BR">guia para o gerenciamento de processos de negócio – corpo comum de conhecimento. Versão 3.0.</span> [S.l.]: ABPMP, 2013. In Portuguese.</p>
+            <p>OMG – OBJECT MANAGEMENT GROUP. <strong>Business Process Model and Notation (BPMN)</strong>: version 2.0. Needham: OMG, 2011.</p>
+            <p>OMG – OBJECT MANAGEMENT GROUP. <strong>Decision Model and Notation (DMN)</strong>: version 1.5. Needham: OMG, 2024.</p>
+
+        </section>
+    </main>
+
+    <script>
+        // Sumário: destaca a seção que está sendo lida e começa recolhido no celular
+        (function () {
+            var sumario = document.querySelector('.sumario');
+            if (!sumario) return;
+            if (window.matchMedia('(max-width: 600px)').matches) sumario.open = false;
+
+            var links = {};
+            sumario.querySelectorAll('a[href^="#"]').forEach(function (a) {
+                links[a.getAttribute('href').slice(1)] = a;
+            });
+            var titulos = Array.prototype.filter.call(
+                document.querySelectorAll('.artigo-leitura h2[id], .artigo-leitura h3[id]'),
+                function (h) { return links[h.id]; });
+            var atual = null, agendado = false;
+
+            function atualizar() {
+                agendado = false;
+                var ativo = null;
+                for (var i = 0; i < titulos.length; i++) {
+                    if (titulos[i].getBoundingClientRect().top <= 120) ativo = titulos[i].id;
+                    else break;
+                }
+                if (ativo === atual) return;
+                if (atual) links[atual].classList.remove('active-link');
+                if (ativo) links[ativo].classList.add('active-link');
+                atual = ativo;
+            }
+
+            window.addEventListener('scroll', function () {
+                if (!agendado) { agendado = true; requestAnimationFrame(atualizar); }
+            }, { passive: true });
+            atualizar();
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="../particles-config.js"></script>
+</body>
+</html>

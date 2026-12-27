@@ -84,6 +84,27 @@ nav a.active-link {
     text-decoration: none;
 }
 
+/* Seletor de idioma, ao lado do menu em todas as páginas */
+header nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+nav a.idioma {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0 8px 8px;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+nav a.idioma:visited {
+    color: var(--muted);
+}
+
 /* Botão menu hambúrguer */
 .menu-toggle {
     display: none;
@@ -118,7 +139,7 @@ section {
 
 /* Estilo para o título que será animado */
 #titulo-animado {
-    font-size: 2.5em;
+    font-size: min(2.5em, 7vw); /* No celular, encolhe para não alargar a página */
     font-weight: bold;
     color: var(--text);
     display: inline-block;
@@ -158,6 +179,7 @@ section {
 .foto-perfil {
     width: 250px;
     height: 250px; /* Proporção 1:1 para círculo perfeito */
+    flex-shrink: 0; /* Sem isto, o texto ao lado espreme a foto e ela fica oval */
     border-radius: 50%;
     object-fit: cover;
     border: 3px solid var(--border);
@@ -406,7 +428,11 @@ footer {
         display: block;
         position: absolute;
         right: 20px;
-        top: 15px;
+        top: 8px;
+    }
+    /* Onde há botão de menu, o seletor de idioma fica à esquerda dele */
+    .menu-toggle ~ .idioma {
+        margin: 8px 70px 8px auto;
     }
 }
 
@@ -658,5 +684,52 @@ footer {
     .carrosel-card:hover,
     .carrosel-card:focus-visible {
         transform: none;
+    }
+}
+
+/* ---------- FORMAÇÃO E COMPETÊNCIAS ---------- */
+#formacao h4 {
+    margin: 12px 0 6px;
+    color: var(--muted);
+}
+
+.lista-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 0 0 16px;
+}
+
+.lista-tags li {
+    background-color: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 12px;
+    font-size: 0.95em;
+}
+
+/* O menu fixo não cobre o título ao clicar em um link interno */
+section[id],
+.projeto h3[id] {
+    scroll-margin-top: 90px;
+}
+
+/* Menu com oito itens: espaçamento menor para caber em uma linha */
+@media (min-width: 769px) and (max-width: 1200px) {
+    nav a {
+        padding: 10px 8px;
+        font-size: 0.85em;
+    }
+}
+
+/* Logo acima do celular, menu e seletor de idioma só cabem juntos mais compactos */
+@media (min-width: 769px) and (max-width: 860px) {
+    nav a {
+        padding: 10px 4px;
+    }
+    .idioma i {
+        display: none;
     }
 }
